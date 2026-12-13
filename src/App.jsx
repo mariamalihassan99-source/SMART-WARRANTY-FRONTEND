@@ -20,6 +20,7 @@ function App() {
         <Route path="/products" element={<ProtectedRoute><CreateProduct /></ProtectedRoute>} />
         <Route path="/products/all" element={<ProtectedRoute><AllProducts /></ProtectedRoute>} />
         <Route path="/products/edit/:id" element={<ProtectedRoute><EditProduct /></ProtectedRoute>} />
+        
       </Routes>
     </div>
   );
