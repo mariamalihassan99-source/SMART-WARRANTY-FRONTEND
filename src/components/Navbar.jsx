@@ -11,6 +11,8 @@ function Navbar() {
       (<>
       <Link to='/dashboard'>Dashboard</Link>
       <button onClick={logout}>Sign Out</button>
+      <Link to='/products'>Create Product</Link>
+      <Link to='/products/all'>All Products</Link>
       </>) : 
       (<>
         <Link to='/sign-up'>Sign Up</Link>

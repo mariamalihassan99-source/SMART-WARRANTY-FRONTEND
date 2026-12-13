@@ -2,18 +2,22 @@
 
 import axios from "axios";
 
+
 const api = axios.create({
     baseURL: import.meta.env.VITE_BACK_END_SERVER_URL,
 });
 
 
 //create a new product
-export const createProduct = (productData, token) => {
-    return api.post("/products", productData, {
+    
+export const createProduct = async (productData, token) => {
+    const response = await api.post("/products", productData, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
+
+    return response.data;
 };
 //get all products
 export const getAllProducts = (token) => {
