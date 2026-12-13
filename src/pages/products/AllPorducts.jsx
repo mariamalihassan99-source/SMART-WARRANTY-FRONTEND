@@ -1,6 +1,7 @@
 
 
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { getAllProducts } from "../../services/productServices";
 
 const AllProducts = () => {
@@ -33,7 +34,9 @@ const AllProducts = () => {
               {product.productName} - {product.brand} - {product.category}
               - ${product.price} - {product.purchaseDate} - {product.vendor}
               - {product.serialNumber}
+              <Link to={`/products/edit/${product._id}`}>Edit</Link>
             </li>
+            
           ))}
         </ul>
       )}

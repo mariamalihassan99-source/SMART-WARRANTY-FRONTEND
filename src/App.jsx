@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import EditProduct from "./pages/products/EditProduct";
 import Navbar from "./components/Navbar";
 import AllProducts from "./pages/products/AllPorducts";
 import SignupPage from "./pages/auth/SignupPage";
@@ -18,6 +19,7 @@ function App() {
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/products" element={<ProtectedRoute><CreateProduct /></ProtectedRoute>} />
         <Route path="/products/all" element={<ProtectedRoute><AllProducts /></ProtectedRoute>} />
+        <Route path="/products/edit/:id" element={<ProtectedRoute><EditProduct /></ProtectedRoute>} />
       </Routes>
     </div>
   );
