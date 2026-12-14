@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createWarranty } from "../../services/warrantyService";
 import { getAllProducts } from "../../services/productServices";
 import "../../styles/Products.css";
-
+ /// Create Warranty Page
 const initialWarrantyData = {
   productId: "",
   warrantyProvider: "",
