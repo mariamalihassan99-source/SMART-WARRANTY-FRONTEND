@@ -1,31 +1,32 @@
 
-import axios from "axios";
+import api from "./api";
 
-const api = axios.create({
-    baseURL: import.meta.env.VITE_BACK_END_SERVER_URL,
-});
-
+// Create Receipt
 export const createReceipt = async (receiptData) => {
-  const response = await api.post("/receipt", receiptData);
+  const response = await api.post("/receipts", receiptData);
   return response.data;
 };
 
+// Get All Receipts
 export const getAllReceipts = async () => {
-  const response = await api.get("/receipt");
+  const response = await api.get("/receipts");
   return response.data;
 };
 
+// Get Receipt By ID
 export const getReceiptById = async (id) => {
-  const response = await api.get(`/receipt/${id}`);
+  const response = await api.get(`/receipts/${id}`);
   return response.data;
 };
 
+// Update Receipt
 export const updateReceiptById = async (id, receiptData) => {
-  const response = await api.put(`/receipt/${id}`, receiptData);
+  const response = await api.put(`/receipts/${id}`, receiptData);
   return response.data;
 };
 
+// Delete Receipt
 export const deleteReceiptById = async (id) => {
-  const response = await api.delete(`/receipt/${id}`);
+  const response = await api.delete(`/receipts/${id}`);
   return response.data;
 };
