@@ -10,6 +10,9 @@ import {
 import { getAllProducts } from "../../services/productServices";
 import "../../styles/Receipts.css";
 
+
+
+/// Edit Receipt Page
 const EditReceipt = () => {
   const { id } = useParams();
   const navigate = useNavigate();

@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { getAllWarranties } from "../../services/warrantyService";
 import { Link } from "react-router";
 import "../../styles/Products.css";
+ 
 
+/// All Warranties Page
 const  AllWarranties = () => {
   const [warranties, setWarranties] = useState([]);
   const [search, setSearch] = useState("");
