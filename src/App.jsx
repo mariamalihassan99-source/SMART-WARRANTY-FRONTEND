@@ -109,7 +109,7 @@ function App() {
             }
           />
 
-          {/* Receipts */}
+          {/* Receipts routes */}
           <Route
             path="/receipts/CreateReceipt"
             element={
