@@ -7,7 +7,7 @@ import {
   updateWarranty
 } from "../../services/warrantyService";
 import "../../styles/Products.css";
-
+/// Edit Warranty Page
 const EditWarranty = () => {
   const { id } = useParams();
   const navigate = useNavigate();
