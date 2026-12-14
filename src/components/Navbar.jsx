@@ -13,6 +13,8 @@ function Navbar() {
       <button onClick={logout}>Sign Out</button>
       <Link to='/products'>Create Product</Link>
       <Link to='/products/all'>All Products</Link>
+      <Link to='/warranties'>Create Warranty</Link>
+      <Link to='/warranties/all'>All Warranties</Link>
       </>) : 
       (<>
         <Link to='/sign-up'>Sign Up</Link>
