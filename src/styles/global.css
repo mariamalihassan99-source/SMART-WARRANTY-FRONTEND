@@ -1,0 +1,61 @@
+
+/* Warranti - Global Design */
+
+:root {
+  --primary: #773D4B;
+  --primary-dark: #39252C;
+  --gold: #C6A66B;
+  --champagne: #E9D9C2;
+  --background: #F8F3EC;
+  --white: #FFFFFF;
+  --text: #39252C;
+  --text-light: #806F70;
+
+  --success: #DDEBDD;
+  --warning: #F8E5C5;
+  --danger: #F4DADA;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+}
+
+input, select {
+  padding: 11px;
+  border: 1px solid var(--champagne);
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--champagne);
+  border-radius: 14px;
+  padding: 20px;
+}

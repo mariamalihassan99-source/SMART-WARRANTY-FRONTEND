@@ -14,17 +14,20 @@ const CreateReceipt = () => {
 
   // Get All Products
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await getAllProducts();
-        setProducts(response);
-      } catch (error) {
-        console.error("Error fetching products:", error);
-      }
-    };
+  const fetchProducts = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await getAllProducts(token);
 
-    fetchProducts();
-  }, []);
+      console.log("Products:", response.data);
+      setProducts(response.data);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
+  };
+
+  fetchProducts();
+}, []);
 
   // Upload Receipt
   const handleSubmit = async (e) => {
@@ -36,7 +39,6 @@ const CreateReceipt = () => {
 
     try {
       await createReceipt(formData);
-
       alert("Receipt uploaded successfully!");
       navigate("/receipts/all");
     } catch (error) {

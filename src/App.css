@@ -1,0 +1,41 @@
+
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background-color: #F8F3EC;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: #DDEBDD;
+  color: #37633B;
+}
+
+.status-expiring {
+  background: #F8E5C5;
+  color: #98601E;
+}
+
+.status-expired {
+  background: #F4DADA;
+  color: #A33E45;
+}

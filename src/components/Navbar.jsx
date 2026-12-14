@@ -1,27 +1,84 @@
+
+
 import { Link } from 'react-router'
 import { useAuth } from '../context/AuthContext'
+import './Navbar.css'
 
 function Navbar() {
-  const { logout, user} = useAuth()
+  const { logout, user } = useAuth()
+
   return (
-    <nav>
-      <Link to='/'>Homepage</Link> 
-      {user 
-      ? 
-      (<>
-      <Link to='/dashboard'>Dashboard</Link>
-      <button onClick={logout}>Sign Out</button>
-      <Link to='/products'>Create Product</Link>
-      <Link to='/products/all'>All Products</Link>
-      <Link to='/warranties'>Create Warranty</Link>
-      <Link to='/warranties/all'>All Warranties</Link>
-      <Link to='/receipts/create'>Create Receipt</Link>
-      <Link to='/receipts/all'>All Receipts</Link>
-      </>) : 
-      (<>
-        <Link to='/sign-up'>Sign Up</Link>
-        <Link to='/sign-in'>Sign In</Link>
-      </>)}
+    <nav className="sidebar">
+
+      <div className="logo">
+        <h2>🛡 Warranti</h2>
+        <p>Smart Warranty Manager</p>
+      </div>
+
+      <div className="nav-links">
+
+        <Link to="/" className="nav-link">
+          <span>⌂</span> Homepage
+        </Link>
+
+        {user ? (
+          <>
+            <Link to="/dashboard" className="nav-link">
+              <span>▦</span> Dashboard
+            </Link>
+
+            <div className="nav-title">PRODUCTS</div>
+
+            <Link to="/products" className="nav-link">
+              <span>＋</span> Create Product
+            </Link>
+
+            <Link to="/products/all" className="nav-link">
+              <span>□</span> All Products
+            </Link>
+
+            <div className="nav-title">WARRANTIES</div>
+
+            <Link to="/warranties" className="nav-link">
+              <span>＋</span> Create Warranty
+            </Link>
+
+            <Link to="/warranties/all" className="nav-link">
+              <span>✓</span> All Warranties
+            </Link>
+
+            <div className="nav-title">RECEIPTS</div>
+
+            <Link to="/receipts/CreateReceipt" className="nav-link">
+              <span>＋</span> Upload Receipt
+            </Link>
+
+            <Link to="/receipts/all" className="nav-link">
+              <span>▤</span> All Receipts
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link to="/sign-up" className="nav-link">
+              Sign Up
+            </Link>
+
+            <Link to="/sign-in" className="nav-link">
+              Sign In
+            </Link>
+          </>
+        )}
+
+      </div>
+
+      {user && (
+        <div className="sidebar-bottom">
+          <button onClick={logout} className="logout-button">
+            ↪ Sign Out
+          </button>
+        </div>
+      )}
+
     </nav>
   )
 }

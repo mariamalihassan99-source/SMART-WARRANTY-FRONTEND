@@ -1,126 +1,128 @@
 
+import React, { useState } from "react";
+import { createProduct } from "../../services/productServices";
+import { useNavigate } from "react-router";
 
-import { useEffect, useState } from "react";
-import { createWarranty } from "../../services/warrantyService";
-import { getAllProducts } from "../../services/productServices";
-
-const CreateWarranty = () => {
-  const [products, setProducts] = useState([]);
-
-  const [warrantyData, setWarrantyData] = useState({
-    productId: "",
-    warrantyProvider: "",
-    startDate: "",
-    duration: "",
-    durationUnit: "Months",
-    expiryDate: ""
+const CreateProduct = () => {
+  const navigate = useNavigate();
+  const [productData, setProductData] = useState({
+    productName: "",
+    brand: "",
+    category: "",
+    price: "",
+    purchaseDate: "",
+    vendor: "",
+    serialNumber: ""
   });
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await getAllProducts();
-        setProducts(response.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchProducts();
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setWarrantyData({
-      ...warrantyData,
+    setProductData((prevData) => ({
+      ...prevData,
       [name]: value
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      await createWarranty(warrantyData);
-      alert("Warranty created successfully!");
-    } catch (error) {
-      console.error(error);
-      alert("Failed to create warranty");
-    }
-  };
+  const token = localStorage.getItem("token");
+
+  console.log("Token exists:", !!token);
+  console.log("Token length:", token?.length);
+
+  try {
+    await createProduct(productData, token);
+    alert("Product created successfully");
+    navigate("/products/all");
+  } catch (error) {
+    console.log("Backend response:", error.response?.data);
+    console.log("Status:", error.response?.status);
+  }
+};
 
   return (
-    <div>
-      <h2>Create Warranty</h2>
+    <form  action='post' onSubmit={handleSubmit}>
+      <h2>Create Product</h2>
 
-      <form onSubmit={handleSubmit}>
-        <label>Select Product</label>
-        <select
-          name="productId"
-          value={warrantyData.productId}
-          onChange={handleChange}
-          required
-        >
-          <option value="">Choose Product</option>
+      <input
+        type="text"
+        name="productName"
+        value={productData.productName}
+        onChange={handleChange}
+        placeholder="Product Name"
+        required
+      />
 
-          {products.map((product) => (
-            <option key={product._id} value={product._id}>
-              {product.productName} - {product.brand}
-            </option>
-          ))}
-        </select>
+      <input
+        type="text"
+        name="brand"
+        value={productData.brand}
+        onChange={handleChange}
+        placeholder="Product Brand"
+        required
+      />
 
-        <label>Warranty Provider</label>
-        <input
-          type="text"
-          name="warrantyProvider"
-          value={warrantyData.warrantyProvider}
-          onChange={handleChange}
-          required
-        />
+      <select
+        name="category"
+        value={productData.category}
+        onChange={handleChange}
+        required
+      >
+        <option value="">Select Category</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Mobile Phones">Mobile Phones</option>
+        <option value="Computers & Laptops">Computers & Laptops</option>
+        <option value="Home Appliances">Home Appliances</option>
+        <option value="Kitchen Appliances">Kitchen Appliances</option>
+        <option value="Furniture">Furniture</option>
+        <option value="Gaming Devices">Gaming Devices</option>
+        <option value="Cameras & Accessories">Cameras & Accessories</option>
+        <option value="Watches">Watches</option>
+        <option value="Cars">Cars</option>
+        <option value="Motorcycles">Motorcycles</option>
+        <option value="Car Parts & Accessories">Car Parts & Accessories</option>
+        <option value="Other">Other</option>
+      </select>
 
-        <label>Start Date</label>
-        <input
-          type="date"
-          name="startDate"
-          value={warrantyData.startDate}
-          onChange={handleChange}
-          required
-        />
+      <input
+        type="number"
+        name="price"
+        value={productData.price}
+        onChange={handleChange}
+        placeholder="Product Price"
+        required
+      />
 
-        <label>Duration</label>
-        <input
-          type="number"
-          name="duration"
-          value={warrantyData.duration}
-          onChange={handleChange}
-          min="1"
-          required
-        />
+      <input
+        type="date"
+        name="purchaseDate"
+        value={productData.purchaseDate}
+        onChange={handleChange}
+        required
+      />
 
-        <select
-          name="durationUnit"
-          value={warrantyData.durationUnit}
-          onChange={handleChange}
-        >
-          <option value="Months">Months</option>
-          <option value="Years">Years</option>
-        </select>
+      <input
+        type="text"
+        name="vendor"
+        value={productData.vendor}
+        onChange={handleChange}
+        placeholder="Vendor"
+        required
+      />
 
-        <label>Expiry Date</label>
-        <input
-          type="date"
-          name="expiryDate"
-          value={warrantyData.expiryDate}
-          onChange={handleChange}
-          required
-        />
+      <input
+        type="text"
+        name="serialNumber"
+        value={productData.serialNumber}
+        onChange={handleChange}
+        placeholder="Serial Number (Optional)"
+      />
 
-        <button type="submit">Create Warranty</button>
-      </form>
-    </div>
+      <button  type="submit">Create Product</button>
+    </form>
   );
 };
 
-export default CreateWarranty;
+export default CreateProduct;

@@ -1,45 +1,145 @@
 
-import { Route, Routes } from "react-router";
-import CreateReceipt from "./pages/receipts/CreateReceipt";
 
+import { Routes, Route } from "react-router";
+import "./App.css";
+// Components
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Main Pages
+import Homepage from "./pages/Homepage";
+import Dashboard from "./pages/Dashboard";
+
+// Authentication
+import SignupPage from "./pages/auth/SignupPage";
+import SignInPage from "./pages/auth/SigninPage";
+
+// Products
+import CreateProduct from "./pages/products/createProduct";
+import AllProducts from "./pages/products/AllProducts";
 import EditProduct from "./pages/products/EditProduct";
-import EditWarranty from "./pages/warranty/EditWarranty";
+
+// Warranties
 import CreateWarranty from "./pages/warranty/CreateWarranty";
 import AllWarranties from "./pages/warranty/AllWarranties";
-import AllReceipts from "./pages/receipts/Allreceipts";
+import EditWarranty from "./pages/warranty/EditWarranty";
 
-import Navbar from "./components/Navbar";
-import AllProducts from "./pages/products/AllProducts";
-import SignupPage from "./pages/auth/SignupPage";
-import Homepage from "./pages/Homepage";
-import SignInPage from "./pages/auth/SigninPage";
-import Dashboard from "./pages/Dashboard";
-import CreateProduct from "./pages/products/createProduct";
-import ProtectedRoute from "./components/ProtectedRoute";
+// Receipts
+import CreateReceipt from "./pages/receipts/CreateReceipt";
+import AllReceipts from "./pages/receipts/Allreceipts";
+import EditReceipt from "./pages/receipts/EditReceipt";
 
 function App() {
   return (
-    <div>
+    <div className="app-layout">
+
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage />} />
+      <main className="main-content">
+        <Routes>
 
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          {/* Public Routes */}
+          <Route path="/" element={<Homepage />} />
+          <Route path="/sign-up" element={<SignupPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
 
-        <Route path="/products" element={<ProtectedRoute><CreateProduct /></ProtectedRoute>} />
-        <Route path="/products/all" element={<ProtectedRoute><AllProducts /></ProtectedRoute>} />
-        <Route path="/products/edit/:id" element={<ProtectedRoute><EditProduct /></ProtectedRoute>} />
+          {/* Dashboard */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route path="/warranties" element={<ProtectedRoute><CreateWarranty /></ProtectedRoute>} />
-        <Route path="/warranties/all" element={<ProtectedRoute><AllWarranties /></ProtectedRoute>} />
-        <Route path="/warranties/edit/:id" element={<ProtectedRoute><EditWarranty /></ProtectedRoute>} />
+          {/* Products */}
+          <Route
+            path="/products"
+            element={
+              <ProtectedRoute>
+                <CreateProduct />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route path="/receipts/create" element={<ProtectedRoute><CreateReceipt /></ProtectedRoute>} />
-        <Route path="/receipts/all" element={<ProtectedRoute><AllReceipts /></ProtectedRoute>} />
-      </Routes>
+          <Route
+            path="/products/all"
+            element={
+              <ProtectedRoute>
+                <AllProducts />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/products/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditProduct />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Warranties */}
+          <Route
+            path="/warranties"
+            element={
+              <ProtectedRoute>
+                <CreateWarranty />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/warranties/all"
+            element={
+              <ProtectedRoute>
+                <AllWarranties />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/warranties/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditWarranty />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Receipts */}
+          <Route
+            path="/receipts/CreateReceipt"
+            element={
+              <ProtectedRoute>
+                <CreateReceipt />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/receipts/all"
+            element={
+              <ProtectedRoute>
+                <AllReceipts />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/receipts/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditReceipt />
+              </ProtectedRoute>
+            }
+          />
+
+        </Routes>
+      </main>
+
     </div>
   );
 }
