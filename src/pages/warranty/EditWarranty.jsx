@@ -6,6 +6,7 @@ import {
   getWarrantyById,
   updateWarranty
 } from "../../services/warrantyService";
+import "../../styles/Products.css";
 
 const EditWarranty = () => {
   const { id } = useParams();
@@ -21,8 +22,6 @@ const EditWarranty = () => {
   });
 
   useEffect(() => {
-
-    
     const fetchWarranty = async () => {
       try {
         const data = await getWarrantyById(id);
@@ -61,68 +60,108 @@ const EditWarranty = () => {
 
     try {
       await updateWarranty(id, warrantyData);
-      alert("Warranty updated successfully");
-      navigate("/warranties/all");
+      alert("Warranty updated successfully!");
+      navigate("/warranties/All");
     } catch (error) {
       console.error("Error updating warranty:", error);
-      alert("Failed to update warranty");
+      alert("Failed to update warranty.");
     }
   };
 
   return (
-    <div>
-      <h2>Edit Warranty</h2>
+    <div className="products-page">
 
-      <form onSubmit={handleSubmit}>
-        <label>Warranty Provider</label>
-        <input
-          type="text"
-          name="warrantyProvider"
-          value={warrantyData.warrantyProvider}
-          onChange={handleChange}
-          required
-        />
+      <div className="products-header">
+        <div>
+          <h1>Edit Warranty</h1>
+          <p>Update your warranty information.</p>
+        </div>
+      </div>
 
-        <label>Start Date</label>
-        <input
-          type="date"
-          name="startDate"
-          value={warrantyData.startDate}
-          onChange={handleChange}
-          required
-        />
+      <div className="create-product-card">
 
-        <label>Duration</label>
-        <input
-          type="number"
-          name="duration"
-          value={warrantyData.duration}
-          onChange={handleChange}
-          min="1"
-          required
-        />
+        <div className="form-heading">
+          <h2>Warranty Information</h2>
+          <p>Make changes to your registered warranty.</p>
+        </div>
 
-        <label>Duration Unit</label>
-        <select
-          name="durationUnit"
-          value={warrantyData.durationUnit}
-          onChange={handleChange}
-        >
-          <option value="Months">Months</option>
-          <option value="Years">Years</option>
-        </select>
+        <form onSubmit={handleSubmit} className="product-form">
 
-        <label>Expiry Date</label>
-        <input
-          type="date"
-          name="expiryDate"
-          value={warrantyData.expiryDate}
-          onChange={handleChange}
-          required
-        />
+          <div className="form-group full-width">
+            <label>Warranty Provider</label>
+            <input
+              type="text"
+              name="warrantyProvider"
+              value={warrantyData.warrantyProvider}
+              onChange={handleChange}
+              placeholder="Enter warranty provider"
+              required
+            />
+          </div>
 
-        <button type="submit">Update Warranty</button>
-      </form>
+          <div className="form-group">
+            <label>Start Date</label>
+            <input
+              type="date"
+              name="startDate"
+              value={warrantyData.startDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Warranty Duration</label>
+            <input
+              type="number"
+              name="duration"
+              value={warrantyData.duration}
+              onChange={handleChange}
+              placeholder="Enter duration"
+              min="1"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Duration Unit</label>
+            <select
+              name="durationUnit"
+              value={warrantyData.durationUnit}
+              onChange={handleChange}
+            >
+              <option value="Months">Months</option>
+              <option value="Years">Years</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Expiry Date</label>
+            <input
+              type="date"
+              name="expiryDate"
+              value={warrantyData.expiryDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-actions full-width">
+            <button
+              type="button"
+              className="cancel-product-btn"
+              onClick={() => navigate("/warranties/All")}
+            >
+              Cancel
+            </button>
+
+            <button type="submit" className="save-product-btn">
+              Update Warranty
+            </button>
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 };

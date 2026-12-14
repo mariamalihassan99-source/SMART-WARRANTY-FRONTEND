@@ -1,4 +1,5 @@
 
+
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import {
@@ -7,6 +8,7 @@ import {
   deleteReceiptById
 } from "../../services/receiptServices";
 import { getAllProducts } from "../../services/productServices";
+import "../../styles/Receipts.css";
 
 const EditReceipt = () => {
   const { id } = useParams();
@@ -59,12 +61,14 @@ const EditReceipt = () => {
       navigate("/receipts/all");
     } catch (error) {
       console.error("Error updating receipt:", error);
-      alert("Failed to update receipt");
+      alert("Failed to update receipt.");
     }
   };
 
   const handleDelete = async () => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this receipt?");
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this receipt?"
+    );
 
     if (!confirmDelete) return;
 
@@ -74,70 +78,139 @@ const EditReceipt = () => {
       navigate("/receipts/all");
     } catch (error) {
       console.error("Error deleting receipt:", error);
-      alert("Failed to delete receipt");
+      alert("Failed to delete receipt.");
     }
   };
 
   if (!receipt) {
-    return <p>Loading receipt...</p>;
+    return (
+      <div className="products-page">
+        <p>Loading receipt...</p>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <h2>Edit Receipt</h2>
+    <div className="products-page">
 
-      <form onSubmit={handleSubmit}>
-        <label>Select Product</label>
-        <select
-          value={productId}
-          onChange={(e) => setProductId(e.target.value)}
-          required
-        >
-          <option value="">Choose Product</option>
+      <div className="products-header">
+        <div>
+          <h1>Edit Receipt</h1>
+          <p>Update your receipt information and image.</p>
+        </div>
+      </div>
 
-          {products.map((product) => (
-            <option key={product._id} value={product._id}>
-              {product.productName} - {product.brand}
-            </option>
-          ))}
-        </select>
+      <div className="create-product-card">
 
-        <label>Extracted Text</label>
-        <textarea
-          value={extractedText}
-          onChange={(e) => setExtractedText(e.target.value)}
-        />
+        <div className="form-heading">
+          <h2>Receipt Information</h2>
+          <p>Manage your uploaded purchase receipt.</p>
+        </div>
 
-        <label>Scan Status</label>
-        <select
-          value={scanStatus}
-          onChange={(e) => setScanStatus(e.target.value)}
-        >
-          <option value="Pending">Pending</option>
-          <option value="Completed">Completed</option>
-          <option value="Failed">Failed</option>
-        </select>
+        <form onSubmit={handleSubmit} className="product-form">
 
-        <p>Current Receipt:</p>
-        <img
-          src={`http://localhost:3000${receipt.imageUrl}`}
-          alt="Receipt"
-          width="250"
-        />
+          <div className="form-group full-width">
+            <label>Select Product</label>
 
-        <label>Upload New Receipt Image</label>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={(e) => setReceiptImage(e.target.files[0])}
-        />
+            <select
+              value={productId}
+              onChange={(e) => setProductId(e.target.value)}
+              required
+            >
+              <option value="">Choose Product</option>
 
-        <button type="submit">Update Receipt</button>
-      </form>
+              {products.map((product) => (
+                <option key={product._id} value={product._id}>
+                  {product.productName} - {product.brand}
+                </option>
+              ))}
+            </select>
+          </div>
 
-      <button type="button" onClick={handleDelete}>
-        Delete Receipt
-      </button>
+          <div className="form-group full-width">
+            <label>Extracted Text</label>
+
+            <textarea
+              value={extractedText}
+              onChange={(e) => setExtractedText(e.target.value)}
+              placeholder="Extracted receipt information..."
+              rows="5"
+            />
+          </div>
+
+          <div className="form-group full-width">
+            <label>Scan Status</label>
+
+            <select
+              value={scanStatus}
+              onChange={(e) => setScanStatus(e.target.value)}
+            >
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Failed">Failed</option>
+            </select>
+          </div>
+
+          <div className="form-group full-width">
+            <label>Current Receipt</label>
+
+            {receipt.imageUrl ? (
+              <img
+                src={`http://localhost:3000${receipt.imageUrl}`}
+                alt="Current receipt"
+                className="edit-receipt-image"
+              />
+            ) : (
+              <p>No receipt image available.</p>
+            )}
+          </div>
+
+          <div className="form-group full-width">
+            <label>Upload New Receipt Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setReceiptImage(e.target.files[0])}
+            />
+
+            <p className="upload-hint">
+              Leave empty if you don't want to replace the current image.
+            </p>
+
+            {receiptImage && (
+              <p className="selected-file-name">
+                Selected: {receiptImage.name}
+              </p>
+            )}
+          </div>
+
+          <div className="form-actions full-width">
+
+            <button
+              type="button"
+              className="cancel-product-btn"
+              onClick={() => navigate("/receipts/all")}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              className="delete-product-btn"
+              onClick={handleDelete}
+            >
+              Delete Receipt
+            </button>
+
+            <button type="submit" className="save-product-btn">
+              Update Receipt
+            </button>
+
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 };

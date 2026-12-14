@@ -1,41 +1,120 @@
 
-
-
 import { useEffect, useState } from "react";
 import { getAllWarranties } from "../../services/warrantyService";
 import { Link } from "react-router";
+import "../../styles/Products.css";
 
-const AllWarranty = () => {
-    const [warranties, setWarranties] = useState([]);
+const  AllWarranties = () => {
+  const [warranties, setWarranties] = useState([]);
+  const [search, setSearch] = useState("");
 
-    useEffect(() => {
-        const fetchWarranties = async () => {
-            try {
-                const response = await getAllWarranties();
-                setWarranties(response);
-            } catch (error) {
-                console.error("Error fetching warranties:", error);
-            }
-        };
+  useEffect(() => {
+    const fetchWarranties = async () => {
+      try {
+        const response = await getAllWarranties();
+        setWarranties(response);
+      } catch (error) {
+        console.error("Error fetching warranties:", error);
+      }
+    };
 
-        fetchWarranties();
-    }, []);
+    fetchWarranties();
+  }, []);
 
-    return (
+  const filteredWarranties = warranties.filter((warranty) =>
+    warranty.warrantyProvider?.toLowerCase().includes(search.toLowerCase()) ||
+    warranty.productId?.productName?.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="products-page">
+
+      <div className="products-header">
         <div>
-            <h1>All Warranties</h1>
-
-            <ul>
-                {warranties.map((warranty) => (
-                    <li key={warranty._id}>
-                        {warranty.warrantyProvider} - {warranty.expiryDate}
-                        <Link to={`/warranties/edit/${warranty._id}`}>Edit</Link>
-                        <Link to={`/warranties/delete/${warranty._id}`}>Delete</Link>
-                    </li>
-                ))}
-            </ul>
+          <h1>My Warranties</h1>
+          <p>Manage and track your product warranties.</p>
         </div>
-    );
+
+        <Link to="/warranties" className="add-product-btn">
+          + Add Warranty
+        </Link>
+      </div>
+
+      <div className="products-content">
+
+        <div className="products-toolbar">
+          <input
+            type="text"
+            placeholder="Search by provider or product..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <span>{filteredWarranties.length} warranties</span>
+        </div>
+
+        {filteredWarranties.length === 0 ? (
+          <div className="empty-products">
+            <h3>No warranties found</h3>
+            <p>Add a warranty to start tracking your products.</p>
+          </div>
+        ) : (
+          <div className="products-table-container">
+            <table className="products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Warranty Provider</th>
+                  <th>Start Date</th>
+                  <th>Expiry Date</th>
+                  <th>Duration</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {filteredWarranties.map((warranty) => (
+                  <tr key={warranty._id}>
+                    <td className="product-name">
+                      {warranty.productId?.productName || "Product"}
+                    </td>
+
+                    <td>{warranty.warrantyProvider}</td>
+
+                    <td>
+                      {warranty.startDate
+                        ? new Date(warranty.startDate).toLocaleDateString()
+                        : "-"}
+                    </td>
+
+                    <td>
+                      {warranty.expiryDate
+                        ? new Date(warranty.expiryDate).toLocaleDateString()
+                        : "-"}
+                    </td>
+
+                    <td>
+                      {warranty.duration} {warranty.durationUnit}
+                    </td>
+
+                    <td>
+                      <Link
+                        to={`/warranties/edit/${warranty._id}`}
+                        className="edit-product-btn"
+                      >
+                        Edit
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
 };
 
-export default AllWarranty;
+export default AllWarranties;

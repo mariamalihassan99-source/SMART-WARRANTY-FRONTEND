@@ -1,0 +1,145 @@
+
+/* Receipt Upload */
+
+.upload-hint {
+  color: #806F70;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.selected-file {
+  background-color: #F8F3EC;
+  border: 1px solid #E9D9C2;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.selected-file span {
+  color: #806F70;
+  font-size: 13px;
+}
+
+.selected-file p {
+  color: #773D4B;
+  font-weight: 600;
+  margin-top: 5px;
+  word-break: break-word;
+}
+
+
+/* All Receipts */
+
+.receipts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.receipt-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E9D9C2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(57, 37, 44, 0.04);
+}
+
+.receipt-image-container {
+  height: 220px;
+  background-color: #F8F3EC;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.receipt-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.receipt-no-image {
+  color: #806F70;
+  font-size: 14px;
+}
+
+.receipt-details {
+  padding: 22px;
+}
+
+.receipt-details h3 {
+  color: #39252C;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.receipt-details p {
+  color: #806F70;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.receipt-details strong {
+  color: #39252C;
+}
+
+.receipt-status {
+  color: #773D4B;
+  background-color: #F2E8DA;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.receipt-actions button {
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .receipts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Edit Receipt */
+
+.edit-receipt-image {
+  width: 100%;
+  max-width: 350px;
+  max-height: 350px;
+  object-fit: contain;
+  background-color: #F8F3EC;
+  border: 1px solid #E9D9C2;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.product-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E9D9C2;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #39252C;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+.product-form textarea:focus {
+  border-color: #C6A66B;
+}
+
+.selected-file-name {
+  color: #773D4B;
+  font-size: 13px;
+  margin-top: 8px;
+}

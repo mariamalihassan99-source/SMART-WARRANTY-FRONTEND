@@ -618,3 +618,132 @@
     width: 100%;
   }
 }
+
+
+/* Create Product Form */
+
+.create-product-card {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #FFFFFF;
+  border: 1px solid #E9D9C2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(57, 37, 44, 0.04);
+}
+
+.form-heading {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #F0E7DC;
+}
+
+.form-heading h2 {
+  color: #39252C;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.form-heading p {
+  color: #806F70;
+  font-size: 14px;
+}
+
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #39252C;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E9D9C2;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #39252C;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #C6A66B;
+  box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.12);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cancel-product-btn {
+  background-color: #FFFFFF;
+  color: #773D4B;
+  border: 1px solid #773D4B;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save-product-btn {
+  background-color: #773D4B;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save-product-btn:hover {
+  background-color: #39252C;
+}
+
+@media (max-width: 650px) {
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .create-product-card {
+    padding: 20px;
+  }
+}
+
+
+
+.delete-product-btn {
+  background-color: #FFFFFF;
+  color: #A94442;
+  border: 1px solid #A94442;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.delete-product-btn:hover {
+  background-color: #A94442;
+  color: #FFFFFF;
+}
+

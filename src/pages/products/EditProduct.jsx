@@ -1,148 +1,238 @@
 
+
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getProductById, updateProduct, deleteProduct } from "../../services/productServices";
+import {
+  getProductById,
+  updateProduct,
+  deleteProduct
+} from "../../services/productServices";
+import "../../styles/Products.css";
 
 const EditProduct = () => {
-    const { id } = useParams();
-    const navigate = useNavigate();
-    const [productData, setProductData] = useState({
-        productName: "",
-        brand: "",
-        category: "",
-        price: "",
-        purchaseDate: "",
-        vendor: "",
-        serialNumber: ""
-    });
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-    useEffect(() => {
-        const fetchProduct = async () => {
-            try {
-                const token = localStorage.getItem("token");
-                const response = await getProductById(id, token);
-                setProductData(response.data);
-            } catch (error) {
-                console.error("Error fetching product:", error);
-            }
-        };
+  const [productData, setProductData] = useState({
+    productName: "",
+    brand: "",
+    category: "",
+    price: "",
+    purchaseDate: "",
+    vendor: "",
+    serialNumber: ""
+  });
 
-        fetchProduct();
-    }, [id]);
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await getProductById(id, token);
 
+        const product = response.data;
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setProductData((prevData) => ({
-            ...prevData,
-            [name]: value
-        }));
+        setProductData({
+          productName: product.productName || "",
+          brand: product.brand || "",
+          category: product.category || "",
+          price: product.price ?? "",
+          purchaseDate: product.purchaseDate
+            ? new Date(product.purchaseDate).toISOString().split("T")[0]
+            : "",
+          vendor: product.vendor || "",
+          serialNumber: product.serialNumber || ""
+        });
+      } catch (error) {
+        console.error("Error fetching product:", error);
+      }
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const token = localStorage.getItem("token");
-            await updateProduct(id, productData, token);
-            navigate("/products/all");
-        } catch (error) {
-            console.error("Error updating product:", error);
-        }
-    };
+    fetchProduct();
+  }, [id]);
 
-    const handleDelete = async () => {
-        try {
-            const token = localStorage.getItem("token");
-            await deleteProduct(id, token);
-            navigate("/products/all");
-        } catch (error) {
-            console.error("Error deleting product:", error);
-        }
-    };
-    
-    return (
-    <form  action='post' onSubmit={handleSubmit}>
-      <h2>Edit Product</h2>
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-      <input
-        type="text"
-        name="productName"
-        value={productData.productName}
-        onChange={handleChange}
-        placeholder="Product Name"
-        required
-      />
+    setProductData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
+  };
 
-      <input
-        type="text"
-        name="brand"
-        value={productData.brand}
-        onChange={handleChange}
-        placeholder="Product Brand"
-        required
-      />
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-      <select
-        name="category"
-        value={productData.category}
-        onChange={handleChange}
-        required
-      >
-        <option value="">Select Category</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Mobile Phones">Mobile Phones</option>
-        <option value="Computers & Laptops">Computers & Laptops</option>
-        <option value="Home Appliances">Home Appliances</option>
-        <option value="Kitchen Appliances">Kitchen Appliances</option>
-        <option value="Furniture">Furniture</option>
-        <option value="Gaming Devices">Gaming Devices</option>
-        <option value="Cameras & Accessories">Cameras & Accessories</option>
-        <option value="Watches">Watches</option>
-        <option value="Cars">Cars</option>
-        <option value="Motorcycles">Motorcycles</option>
-        <option value="Car Parts & Accessories">Car Parts & Accessories</option>
-        <option value="Other">Other</option>
-      </select>
+    try {
+      const token = localStorage.getItem("token");
+      await updateProduct(id, productData, token);
 
-      <input
-        type="number"
-        name="price"
-        value={productData.price}
-        onChange={handleChange}
-        placeholder="Product Price"
-        required
-      />
+      alert("Product updated successfully!");
+      navigate("/products/all");
+    } catch (error) {
+      console.error("Error updating product:", error);
+      alert("Failed to update product.");
+    }
+  };
 
-      <input
-        type="date"
-        name="purchaseDate"
-        value={productData.purchaseDate}
-        onChange={handleChange}
-        required
-      />
+  const handleDelete = async () => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this product?"
+    );
 
-      <input
-        type="text"
-        name="vendor"
-        value={productData.vendor}
-        onChange={handleChange}
-        placeholder="Vendor"
-        required
-      />
+    if (!confirmDelete) return;
 
-      <input
-        type="text"
-        name="serialNumber"
-        value={productData.serialNumber}
-        onChange={handleChange}
-        placeholder="Serial Number (Optional)"
-      />
+    try {
+      const token = localStorage.getItem("token");
+      await deleteProduct(id, token);
 
-      <button  type="submit">Update Product</button>
-      <button type="button" onClick={handleDelete}>Delete Product</button>
-    </form>
+      alert("Product deleted successfully!");
+      navigate("/products/all");
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      alert("Failed to delete product.");
+    }
+  };
+
+  return (
+    <div className="products-page">
+
+      <div className="products-header">
+        <div>
+          <h1>Edit Product</h1>
+          <p>Update your product information.</p>
+        </div>
+      </div>
+
+      <div className="create-product-card">
+
+        <div className="form-heading">
+          <h2>Product Information</h2>
+          <p>Make changes to your registered product.</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="product-form">
+
+          <div className="form-group">
+            <label>Product Name</label>
+            <input
+              type="text"
+              name="productName"
+              value={productData.productName}
+              onChange={handleChange}
+              placeholder="Enter product name"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Brand</label>
+            <input
+              type="text"
+              name="brand"
+              value={productData.brand}
+              onChange={handleChange}
+              placeholder="Enter brand"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Category</label>
+            <select
+              name="category"
+              value={productData.category}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select Category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mobile Phones">Mobile Phones</option>
+              <option value="Computers & Laptops">Computers & Laptops</option>
+              <option value="Home Appliances">Home Appliances</option>
+              <option value="Kitchen Appliances">Kitchen Appliances</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Gaming Devices">Gaming Devices</option>
+              <option value="Cameras & Accessories">Cameras & Accessories</option>
+              <option value="Watches">Watches</option>
+              <option value="Cars">Cars</option>
+              <option value="Motorcycles">Motorcycles</option>
+              <option value="Car Parts & Accessories">Car Parts & Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Price (BHD)</label>
+            <input
+              type="number"
+              name="price"
+              value={productData.price}
+              onChange={handleChange}
+              placeholder="Enter product price"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Purchase Date</label>
+            <input
+              type="date"
+              name="purchaseDate"
+              value={productData.purchaseDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Vendor</label>
+            <input
+              type="text"
+              name="vendor"
+              value={productData.vendor}
+              onChange={handleChange}
+              placeholder="Enter store or vendor"
+              required
+            />
+          </div>
+
+          <div className="form-group full-width">
+            <label>Serial Number (Optional)</label>
+            <input
+              type="text"
+              name="serialNumber"
+              value={productData.serialNumber}
+              onChange={handleChange}
+              placeholder="Enter serial number"
+            />
+          </div>
+
+          <div className="form-actions full-width">
+            <button
+              type="button"
+              className="cancel-product-btn"
+              onClick={() => navigate("/products/all")}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              className="delete-product-btn"
+              onClick={handleDelete}
+            >
+              Delete Product
+            </button>
+
+            <button type="submit" className="save-product-btn">
+              Update Product
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
   );
 };
-
 
 export default EditProduct;
