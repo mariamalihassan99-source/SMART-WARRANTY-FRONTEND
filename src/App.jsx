@@ -148,6 +148,14 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/maintenance/all"
+            element={
+              <ProtectedRoute>
+                <AllMaintenance />
+              </ProtectedRoute>
+            }
+          />
 
           
         </Routes>
