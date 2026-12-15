@@ -29,6 +29,9 @@ import CreateReceipt from "./pages/receipts/CreateReceipt";
 import AllReceipts from "./pages/receipts/Allreceipts";
 import EditReceipt from "./pages/receipts/EditReceipt";
 
+// Maintenance
+import CreateMaintenance from "./pages/maintenance/CreateMaintenance";
+
 function App() {
   return (
     <div className="app-layout">
@@ -146,24 +149,7 @@ function App() {
             }
           />
 
-          <Route
-            path="/maintenance/all"
-            element={
-              <ProtectedRoute>
-                <AllMaintenance />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/maintenance/edit/:id"
-            element={
-              <ProtectedRoute>
-                <EditMaintenance />
-              </ProtectedRoute>
-            }
-          />
-
+          
         </Routes>
 
         
