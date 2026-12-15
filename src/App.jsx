@@ -136,8 +136,37 @@ function App() {
               </ProtectedRoute>
             }
           />
+          {/* Maintenance routes */}
+          <Route
+            path="/maintenance/CreateMaintenance"
+            element={
+              <ProtectedRoute>
+                <CreateMaintenance />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/maintenance/all"
+            element={
+              <ProtectedRoute>
+                <AllMaintenance />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/maintenance/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditMaintenance />
+              </ProtectedRoute>
+            }
+          />
 
         </Routes>
+
+        
       </main>
 
     </div>
