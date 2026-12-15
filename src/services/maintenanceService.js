@@ -6,6 +6,16 @@ const api = axios.create({
     baseURL: import.meta.env.VITE_BACK_END_SERVER_URL,
 });
 
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+});
+
 async function createMaintenance(data) {
     return api.post("/maintenance", data);
 }
@@ -26,4 +36,10 @@ async function deleteMaintenance(id) {
     return api.delete(`/maintenance/${id}`);
 }
 
-export { createMaintenance, getAllMaintenance, getMaintenanceById, updateMaintenance, deleteMaintenance };
+export {
+    createMaintenance,
+    getAllMaintenance,
+    getMaintenanceById,
+    updateMaintenance,
+    deleteMaintenance
+};
