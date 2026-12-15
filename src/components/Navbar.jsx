@@ -56,6 +56,15 @@ function Navbar() {
             <Link to="/receipts/all" className="nav-link">
               <span>▤</span> All Receipts
             </Link>
+
+
+            <div className="nav-title">MAINTENANCE</div>
+
+            <Link to="/maintenance/CreateMaintenance" className="nav-link">
+              <span>＋</span> Create Maintenance
+            </Link>
+
+            
           </>
         ) : (
           <>
