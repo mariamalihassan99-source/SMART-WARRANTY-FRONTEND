@@ -4,47 +4,40 @@ const api = axios.create({
     baseURL: import.meta.env.VITE_BACK_END_SERVER_URL,
 });
 
-// Create a notification
-export const createNotification = async (data, token) => {
-    const response = await api.post("/notifications", data, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-
-    return response.data;
-};
-
-// Get all notifications
 export const getAllNotifications = (token) => {
-    return api.get("/notifications", {
+    return api.get("/notification", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
 };
 
-// Get notification by ID
 export const getNotificationById = (id, token) => {
-    return api.get(`/notifications/${id}`, {
+    return api.get(`/notification/${id}`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
 };
 
-// Update notification
+export const createNotification = (data, token) => {
+    return api.post("/notification", data, {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+};
+
 export const updateNotification = (id, data, token) => {
-    return api.put(`/notifications/${id}`, data, {
+    return api.put(`/notification/${id}`, data, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
 };
 
-// Delete notification
 export const deleteNotification = (id, token) => {
-    return api.delete(`/notifications/${id}`, {
+    return api.delete(`/notification/${id}`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },

@@ -66,8 +66,13 @@ function Navbar() {
             <Link to="/maintenance/all" className="nav-link">
               <span>▤</span> All Maintenance
             </Link>
-            
+            <div className="nav-title">NOTIFICATIONS</div>
+
+            <Link to="/notifications/all" className="nav-link">
+              <span>🔔</span> All Notifications
+            </Link>
           </>
+
         ) : (
           <>
             <Link to="/sign-up" className="nav-link">
