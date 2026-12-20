@@ -34,6 +34,9 @@ import CreateMaintenance from "./pages/maintenance/CreateMaintenance";
 import AllMaintenance from "./pages/maintenance/AllMaintenance";
 import EditMaintenance from "./pages/maintenance/EditMaintenance";
 
+// Notifications
+import AllNotifications from "./pages/Notifications/AllNotifications";
+
 function App() {
   return (
     <div className="app-layout">
@@ -167,6 +170,15 @@ function App() {
             }
           />  
 
+               {/* Notifications routes */}
+          <Route
+            path="/notifications/all"
+            element={
+              <ProtectedRoute>
+                <AllNotifications />
+              </ProtectedRoute>
+            }
+          />
           
         </Routes>
 
