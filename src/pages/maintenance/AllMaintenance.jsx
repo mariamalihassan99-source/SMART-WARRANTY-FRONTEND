@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { getAllMaintenance, deleteMaintenance } from "../../services/maintenanceService";
 import { Link } from "react-router";
-
+import "../../styles/Maintenance.css";
 const AllMaintenance = () => {
     const [maintenanceRecords, setMaintenanceRecords] = useState([]);
 
@@ -35,7 +35,7 @@ const AllMaintenance = () => {
     };
 
     return (
-        <div className="page-container">
+        <div className="maintenance-page">
 
             <div className="page-header">
                 <div>
@@ -43,9 +43,6 @@ const AllMaintenance = () => {
                     <p>Manage your product maintenance records.</p>
                 </div>
 
-                <Link to="/maintenance/create" className="primary-button">
-                    + Add Maintenance
-                </Link>
             </div>
 
             <div className="card">

@@ -2,8 +2,10 @@
 import React, { useState, useEffect } from "react";
 import { createMaintenance } from "../../services/maintenanceService";
 import axios from "axios";
-
+import { useNavigate } from "react-router";
+import "../../styles/Maintenance.css";
 function CreateMaintenance() {
+    const navigate = useNavigate();
     const [products, setProducts] = useState([]);
 
     const [formData, setFormData] = useState({
@@ -52,32 +54,33 @@ function CreateMaintenance() {
         try {
             await createMaintenance({
                 ...formData,
-                repaireCost: Number(formData.repaireCost)
+                repairCost: Number(formData.repairCost)
             });
 
             alert("Maintenance record created successfully!");
+            navigate("/maintenance/all");
 
             setFormData({
                 productId: "",
                 issueDescription: "",
                 maintenanceDate: "",
-                repaireCost: "",
+                repairCost: "",
                 status: "Pending"
             });
         } catch (error) {
-            console.error(error);
-            alert("Failed to create maintenance record.");
+            console.log("Backend error:", error.response?.data);
+            alert(error.response?.data?.error || "Failed to create maintenance record.");
         }
     };
 
     return (
-        <div className="page-container">
+        <div className="maintenance-page">
             <div className="page-header">
                 <h1>Add Maintenance</h1>
                 <p>Record a maintenance issue for your product.</p>
             </div>
 
-            <form className="form-container" onSubmit={handleSubmit}>
+            <form className="maintenance-form" onSubmit={handleSubmit}>
 
                 <label>Product</label>
                 <select
@@ -116,8 +119,8 @@ function CreateMaintenance() {
                 <label>Repair Cost (BD)</label>
                 <input
                     type="number"
-                    name="repaireCost"
-                    value={formData.repaireCost}
+                    name="repairCost"
+                    value={formData.repairCost}
                     onChange={handleChange}
                     placeholder="Enter repair cost"
                     min="0"

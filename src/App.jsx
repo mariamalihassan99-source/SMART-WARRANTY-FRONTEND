@@ -31,6 +31,8 @@ import EditReceipt from "./pages/receipts/EditReceipt";
 
 // Maintenance
 import CreateMaintenance from "./pages/maintenance/CreateMaintenance";
+import AllMaintenance from "./pages/maintenance/AllMaintenance";
+import EditMaintenance from "./pages/maintenance/EditMaintenance";
 
 function App() {
   return (
@@ -156,6 +158,14 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/maintenance/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditMaintenance />
+              </ProtectedRoute>
+            }
+          />  
 
           
         </Routes>

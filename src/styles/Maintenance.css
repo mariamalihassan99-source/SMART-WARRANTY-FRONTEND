@@ -1,0 +1,223 @@
+
+/* Maintenance Pages */
+
+.maintenance-page {
+    min-height: 100vh;
+    padding: 35px;
+    background-color: #F8F3EC;
+    color: #39252C;
+}
+
+/* Page Header */
+
+.maintenance-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.maintenance-page .page-header h1 {
+    color: #39252C;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.maintenance-page .page-header p {
+    color: #806F70;
+    font-size: 15px;
+}
+
+/* Cards */
+
+.maintenance-card,
+.maintenance-form {
+    background-color: #FFFFFF;
+    border: 1px solid #E9D9C2;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 4px 15px rgba(57, 37, 44, 0.05);
+}
+
+/* Forms */
+
+.maintenance-form {
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.maintenance-form label {
+    color: #39252C;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.maintenance-form input,
+.maintenance-form textarea,
+.maintenance-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E9D9C2;
+    border-radius: 9px;
+    background-color: #FFFEFC;
+    color: #39252C;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.maintenance-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.maintenance-form input:focus,
+.maintenance-form textarea:focus,
+.maintenance-form select:focus {
+    border-color: #773D4B;
+    box-shadow: 0 0 0 3px rgba(119, 61, 75, 0.10);
+}
+
+/* Buttons */
+
+.maintenance-page .primary-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 12px 22px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background-color: #773D4B;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.maintenance-page .primary-button:hover {
+    background-color: #5F303C;
+}
+
+.maintenance-page .secondary-button {
+    padding: 8px 14px;
+    border: 1px solid #C6A66B;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #773D4B;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.maintenance-page .delete-button {
+    padding: 8px 14px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 7px;
+    background-color: #FCE8E8;
+    color: #A33D3D;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Maintenance Table */
+
+.maintenance-card {
+    overflow-x: auto;
+}
+
+.maintenance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 750px;
+}
+
+.maintenance-table thead {
+    background-color: #F8F3EC;
+}
+
+.maintenance-table th {
+    padding: 16px;
+    color: #773D4B;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.maintenance-table td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #F0E7DC;
+    color: #5F5051;
+    font-size: 14px;
+}
+
+.maintenance-table tbody tr:hover {
+    background-color: #FFFCF8;
+}
+
+.maintenance-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status */
+
+.maintenance-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.maintenance-status.pending {
+    background-color: #FFF2D9;
+    color: #98702D;
+}
+
+.maintenance-status.completed {
+    background-color: #E6F3E9;
+    color: #39734A;
+}
+
+/* Empty State */
+
+.maintenance-empty {
+    padding: 35px;
+    text-align: center;
+    color: #806F70;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .maintenance-page {
+        padding: 20px 15px;
+    }
+
+    .maintenance-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .maintenance-page .page-header h1 {
+        font-size: 25px;
+    }
+
+    .maintenance-form {
+        padding: 20px;
+    }
+
+    .maintenance-page .primary-button {
+        width: 100%;
+        text-align: center;
+    }
+}

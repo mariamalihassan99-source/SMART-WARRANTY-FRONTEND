@@ -63,7 +63,9 @@ function Navbar() {
             <Link to="/maintenance/CreateMaintenance" className="nav-link">
               <span>＋</span> Create Maintenance
             </Link>
-
+            <Link to="/maintenance/all" className="nav-link">
+              <span>▤</span> All Maintenance
+            </Link>
             
           </>
         ) : (
