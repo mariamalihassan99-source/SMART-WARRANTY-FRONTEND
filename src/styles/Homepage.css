@@ -1,0 +1,382 @@
+
+/* Main Homepage */
+.home-page {
+    background-color: #F8F3EC;
+    color: #39252C;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 90px 8%;
+    min-height: 470px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-label,
+.home-section-heading span {
+    color: #C6A66B;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    color: #39252C;
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-content h1 span {
+    color: #773D4B;
+}
+
+.hero-content p {
+    color: #806F70;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-primary-button {
+    background-color: #773D4B;
+    color: white;
+    border: 1px solid #773D4B;
+}
+
+.hero-primary-button:hover {
+    background-color: #5E303D;
+}
+
+.hero-secondary-button {
+    background-color: transparent;
+    color: #773D4B;
+    border: 1px solid #773D4B;
+}
+
+.hero-secondary-button:hover {
+    background-color: #E9D9C2;
+}
+
+/* Hero Visual */
+.hero-visual {
+    flex: 1;
+    max-width: 460px;
+}
+
+.preview-card {
+    background-color: white;
+    border: 1px solid #E9D9C2;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(57, 37, 44, 0.08);
+}
+
+.preview-header,
+.preview-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preview-header small,
+.preview-stat small {
+    color: #806F70;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.preview-header h3 {
+    color: #773D4B;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.preview-icon {
+    font-size: 32px;
+    color: #C6A66B;
+}
+
+.preview-stat {
+    margin-top: 35px;
+}
+
+.preview-stat h2 {
+    color: #39252C;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.active-badge {
+    background-color: #E7F1E8;
+    color: #39734B;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.preview-line {
+    height: 1px;
+    background-color: #E9D9C2;
+    margin: 25px 0;
+}
+
+.preview-expiry {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background-color: #F8F3EC;
+    border-radius: 12px;
+}
+
+.expiry-icon {
+    background-color: #773D4B;
+    color: white;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 20px;
+}
+
+.preview-expiry strong {
+    color: #39252C;
+    font-size: 14px;
+}
+
+.preview-expiry p {
+    color: #806F70;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.preview-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    color: #806F70;
+    font-size: 10px;
+}
+
+.preview-footer span:first-child {
+    color: #773D4B;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Section Headings */
+.home-section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.home-section-heading h2 {
+    color: #773D4B;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.home-section-heading p {
+    color: #806F70;
+    font-size: 15px;
+}
+
+/* Features Section */
+.home-features {
+    padding: 75px 8%;
+    background-color: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 28px;
+    background-color: #F8F3EC;
+    border: 1px solid #E9D9C2;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(57, 37, 44, 0.07);
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #773D4B;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #806F70;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* How It Works */
+.home-how {
+    padding: 75px 8%;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    background-color: white;
+    border: 1px solid #E9D9C2;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.step-number {
+    color: #C6A66B;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.step-card h3 {
+    color: #773D4B;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #806F70;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Call To Action */
+.home-cta {
+    text-align: center;
+    background-color: #773D4B;
+    color: white;
+    padding: 65px 20px;
+}
+
+.home-cta h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.home-cta p {
+    color: #F0E5E2;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.home-cta button {
+    background-color: #E9D9C2;
+    color: #39252C;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.home-cta button:hover {
+    background-color: white;
+}
+
+/* Footer */
+.home-footer {
+    background-color: #39252C;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.home-footer h2 {
+    color: #E9D9C2;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.home-footer p {
+    color: #D9C8C5;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.home-footer small {
+    color: #BBA9A6;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .home-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 65px 6%;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 550px;
+        align-self: center;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .preview-card {
+        padding: 20px;
+    }
+}

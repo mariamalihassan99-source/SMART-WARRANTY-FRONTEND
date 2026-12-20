@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { signUp } from "../../services/authService";
-
+import '../../styles/Auth.css';
 function Signup() {
   const navigate = useNavigate();
   const [error, setError] = useState("");

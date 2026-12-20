@@ -18,6 +18,7 @@ export const getNotificationById = (id, token) => {
             Authorization: `Bearer ${token}`,
         },
     });
+    
 };
 
 export const createNotification = (data, token) => {

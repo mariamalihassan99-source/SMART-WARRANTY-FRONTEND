@@ -1,0 +1,135 @@
+
+/* SIGN IN & SIGN UP PAGES */
+
+main:has(> form) {
+    width: 100%;
+    max-width: 430px;
+    margin: 70px auto;
+    padding: 40px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #E9D9C2;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(57, 37, 44, 0.08);
+}
+
+/* Page Heading */
+main:has(> form) h1 {
+    color: #773D4B;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Error Message */
+main:has(> form) .error {
+    color: #B33A3A;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Form Layout */
+main:has(> form) form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Input Groups */
+main:has(> form) form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Labels */
+main:has(> form) label {
+    color: #39252C;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs */
+main:has(> form) input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #E9D9C2;
+    border-radius: 9px;
+    background-color: #FFFEFC;
+    color: #39252C;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+main:has(> form) input::placeholder {
+    color: #B4A6A3;
+}
+
+main:has(> form) input:focus {
+    border-color: #773D4B;
+    box-shadow: 0 0 0 3px rgba(119, 61, 75, 0.1);
+}
+
+/* Buttons Container */
+main:has(> form) form > div:last-child {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Buttons */
+main:has(> form) button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* First Button */
+main:has(> form) button:first-child {
+    background-color: #773D4B;
+    color: #FFFFFF;
+    border: 1px solid #773D4B;
+}
+
+main:has(> form) button:first-child:hover {
+    background-color: #5E303D;
+}
+
+/* Cancel Button */
+main:has(> form) button:last-child {
+    background-color: transparent;
+    color: #773D4B;
+    border: 1px solid #773D4B;
+}
+
+main:has(> form) button:last-child:hover {
+    background-color: #F8F3EC;
+}
+
+/* Disabled Sign Up Button */
+main:has(> form) button:disabled {
+    background-color: #B99BA2;
+    border-color: #B99BA2;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    main:has(> form) {
+        max-width: 90%;
+        padding: 28px 22px;
+        margin: 40px auto;
+    }
+
+    main:has(> form) h1 {
+        font-size: 25px;
+    }
+}

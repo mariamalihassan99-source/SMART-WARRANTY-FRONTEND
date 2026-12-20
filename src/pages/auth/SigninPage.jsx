@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 import { signIn } from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
+import '../../styles/Auth.css';
 const SignInForm = ({}) => {
   const {setUser} = useAuth()
   const navigate = useNavigate();
