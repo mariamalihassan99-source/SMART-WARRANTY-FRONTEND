@@ -1,6 +1,4 @@
 
-
-
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
@@ -46,6 +44,12 @@ const AllReceipts = () => {
     }
   };
 
+  const formatDate = (date) => {
+    if (!date) return "N/A";
+
+    return new Date(date).toLocaleDateString();
+  };
+
   return (
     <div className="products-page">
 
@@ -55,7 +59,7 @@ const AllReceipts = () => {
           <p>View and manage your product purchase receipts.</p>
         </div>
 
-        <Link to="/receipts/create" className="add-product-btn">
+        <Link to="/receipts/createReceipt" className="add-product-btn">
           + Upload Receipt
         </Link>
       </div>
@@ -70,6 +74,7 @@ const AllReceipts = () => {
         <div className="receipts-grid">
 
           {receipts.map((receipt) => (
+
             <div className="receipt-card" key={receipt._id}>
 
               <div className="receipt-image-container">
@@ -89,31 +94,51 @@ const AllReceipts = () => {
               <div className="receipt-details">
 
                 <h3>
-                  {receipt.product?.productName || "Receipt"}
+                  {receipt.productName ||
+                    receipt.product?.productName ||
+                    "Receipt"}
                 </h3>
 
                 <p>
+                  <strong>Brand:</strong>{" "}
+                  {receipt.brand || receipt.product?.brand || "N/A"}
+                </p>
+
+                <p>
                   <strong>Purchase Date:</strong>{" "}
-                  {receipt.purchaseDate
-                    ? new Date(receipt.purchaseDate).toLocaleDateString()
+                  {formatDate(receipt.purchaseDate)}
+                </p>
+
+                <p>
+                  <strong>Price:</strong>{" "}
+                  {receipt.price != null
+                    ? `BHD ${Number(receipt.price).toFixed(3)}`
                     : "N/A"}
+                </p>
+
+                <p>
+                  <strong>Serial Number:</strong>{" "}
+                  {receipt.serialNumber || "N/A"}
                 </p>
 
                 <p>
                   <strong>Warranty Expiration:</strong>{" "}
-                  {receipt.warrantyExpiration
-                    ? new Date(receipt.warrantyExpiration).toLocaleDateString()
-                    : "N/A"}
+                  {formatDate(receipt.warrantyExpiration)}
                 </p>
 
                 <p>
                   <strong>Scan Status:</strong>{" "}
-                  <span className="receipt-status">
+                  <span className={`receipt-status ${receipt.scanStatus?.toLowerCase()}`}>
                     {receipt.scanStatus || "Pending"}
                   </span>
                 </p>
 
+                <div className="receipt-ai-info">
+                  <span>✨ Scanned with Gemini AI</span>
+                </div>
+
                 <div className="receipt-actions">
+
                   <Link
                     to={`/receipts/edit/${receipt._id}`}
                     className="edit-product-btn"
@@ -127,10 +152,12 @@ const AllReceipts = () => {
                   >
                     Delete
                   </button>
+
                 </div>
 
               </div>
             </div>
+
           ))}
 
         </div>

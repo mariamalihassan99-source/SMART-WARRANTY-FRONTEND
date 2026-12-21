@@ -226,3 +226,135 @@
         flex-direction: column;
     }
 }
+/* Warranty Health Score */
+
+.health-score-section {
+    background: #FFFFFF;
+    border: 1px solid #E9D9C2;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 5px 18px rgba(57, 37, 44, 0.05);
+}
+
+.health-score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.health-score-header h2 {
+    color: #39252C;
+    margin-bottom: 7px;
+}
+
+.health-score-header p,
+.health-score-details p {
+    color: #806F70;
+    font-size: 14px;
+}
+
+.health-status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.health-status.excellent,
+.health-status.good {
+    background: #E8F2E9;
+    color: #39734B;
+}
+
+.health-status.fair {
+    background: #FFF2DC;
+    color: #A66B20;
+}
+
+.health-status.attention {
+    background: #F9E7E7;
+    color: #B33A3A;
+}
+
+.health-score-content {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.health-score-circle {
+    width: 145px;
+    height: 145px;
+    min-width: 145px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.health-score-inner {
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.health-score-inner h2 {
+    color: #773D4B;
+    font-size: 38px;
+    margin: 0;
+}
+
+.health-score-inner span {
+    color: #806F70;
+    font-size: 13px;
+}
+
+.health-score-details {
+    flex: 1;
+}
+
+.health-score-details h3 {
+    color: #773D4B;
+    margin-bottom: 8px;
+}
+
+.health-score-breakdown {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.health-score-breakdown p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    background: #F8F3EC;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.health-score-breakdown strong {
+    color: #773D4B;
+}
+
+@media (max-width: 600px) {
+    .health-score-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .health-score-breakdown {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+}

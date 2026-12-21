@@ -1,12 +1,25 @@
 
 import { useEffect, useState } from "react";
-import { getAllWarranties } from "../../services/warrantyService";
+import { getAllWarranties , deleteWarranty } from "../../services/warrantyService";
 import { Link } from "react-router";
-import "../../styles/Products.css";
- 
+import '../../styles/Warranties.css';
 
 /// All Warranties Page
 const  AllWarranties = () => {
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this warranty?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await deleteWarranty(id);
+      setWarranties((prev) => prev.filter((w) => w._id !== id));
+    } catch (error) {
+      console.error("Error deleting warranty:", error);
+    }
+  };
   const [warranties, setWarranties] = useState([]);
   const [search, setSearch] = useState("");
 
@@ -106,6 +119,12 @@ const  AllWarranties = () => {
                       >
                         Edit
                       </Link>
+                      <button
+                        onClick={() => handleDelete(warranty._id)}
+                        className="delete-product-btn"
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 ))}

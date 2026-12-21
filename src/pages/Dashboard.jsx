@@ -19,7 +19,6 @@ function Dashboard() {
     const [notifications, setNotifications] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Get token
     const token = localStorage.getItem("token");
 
     // Get dashboard data
@@ -36,23 +35,27 @@ function Dashboard() {
                 }
 
                 // Get all warranties
-const warrantiesResponse = await getAllWarranties();
+                const warrantiesResponse = await getAllWarranties();
 
-console.log("Warranties response:", warrantiesResponse);
+                console.log("Warranties response:", warrantiesResponse);
 
-if (Array.isArray(warrantiesResponse)) {
-    setWarranties(warrantiesResponse);
-} else {
-    setWarranties(warrantiesResponse?.warranties || []);
-}
+                if (Array.isArray(warrantiesResponse)) {
+                    setWarranties(warrantiesResponse);
+                } else {
+                    setWarranties(warrantiesResponse?.warranties || []);
+                }
 
                 // Get all notifications
                 const notificationsResponse = await getAllNotifications(token);
+
                 console.log("Notifications response:", notificationsResponse);
+
                 if (Array.isArray(notificationsResponse.data)) {
                     setNotifications(notificationsResponse.data);
                 } else {
-                    setNotifications(notificationsResponse.data?.notifications || []);
+                    setNotifications(
+                        notificationsResponse.data?.notifications || []
+                    );
                 }
 
             } catch (error) {
@@ -101,6 +104,53 @@ if (Array.isArray(warrantiesResponse)) {
         })
         .slice(0, 5);
 
+    // Warranty Health Score
+    const totalWarranties = warranties.length;
+
+    const activeScore = totalWarranties > 0
+        ? (activeWarranties / totalWarranties) * 40
+        : 0;
+
+    const receiptsCount = warranties.filter(
+        (warranty) => warranty.receiptUrl
+    ).length;
+
+    const receiptsScore = totalWarranties > 0
+        ? (receiptsCount / totalWarranties) * 25
+        : 0;
+
+    const completeWarranties = warranties.filter(
+        (warranty) =>
+            warranty.warrantyProvider &&
+            warranty.startDate &&
+            warranty.expiryDate
+    ).length;
+
+    const completeScore = totalWarranties > 0
+        ? (completeWarranties / totalWarranties) * 20
+        : 0;
+
+    const linkedProducts = warranties.filter(
+        (warranty) => warranty.productId
+    ).length;
+
+    const linkedScore = totalWarranties > 0
+        ? (linkedProducts / totalWarranties) * 15
+        : 0;
+
+    const warrantyHealthScore = Math.round(
+        activeScore +
+        receiptsScore +
+        completeScore +
+        linkedScore
+    );
+
+    const healthStatus =
+        warrantyHealthScore >= 85 ? "Excellent" :
+        warrantyHealthScore >= 70 ? "Good" :
+        warrantyHealthScore >= 50 ? "Fair" :
+        "Needs Attention";
+
     return (
         <div className="dashboard">
 
@@ -108,7 +158,9 @@ if (Array.isArray(warrantiesResponse)) {
             <div className="dashboard-header">
                 <div>
                     <h1>Welcome, {user?.username} 👋</h1>
-                    <p>Here's an overview of your products and warranties.</p>
+                    <p>
+                        Here's an overview of your products and warranties.
+                    </p>
                 </div>
 
                 <button
@@ -123,6 +175,7 @@ if (Array.isArray(warrantiesResponse)) {
                 <p>Loading dashboard...</p>
             ) : (
                 <>
+
                     {/* Dashboard Cards */}
                     <div className="dashboard-cards">
 
@@ -152,6 +205,95 @@ if (Array.isArray(warrantiesResponse)) {
 
                     </div>
 
+                    {/* Warranty Health Score */}
+                    <div className="health-score-section">
+
+                        <div className="health-score-header">
+                            <div>
+                                <h2>Warranty Health Score</h2>
+                                <p>
+                                    Check how well your warranties are organized.
+                                </p>
+                            </div>
+
+                            <span className={`health-status ${
+                                warrantyHealthScore >= 85 ? "excellent" :
+                                warrantyHealthScore >= 70 ? "good" :
+                                warrantyHealthScore >= 50 ? "fair" :
+                                "attention"
+                            }`}>
+                                {healthStatus}
+                            </span>
+                        </div>
+
+                        <div className="health-score-content">
+
+                            <div
+                                className="health-score-circle"
+                                style={{
+                                    background: `conic-gradient(
+                                        #773D4B ${warrantyHealthScore * 3.6}deg,
+                                        #E9D9C2 0deg
+                                    )`
+                                }}
+                            >
+                                <div className="health-score-inner">
+                                    <h2>{warrantyHealthScore}</h2>
+                                    <span>/ 100</span>
+                                </div>
+                            </div>
+
+                            <div className="health-score-details">
+
+                                <h3>
+                                    {warrantyHealthScore >= 85
+                                        ? "Great job!"
+                                        : warrantyHealthScore >= 70
+                                        ? "Looking good!"
+                                        : warrantyHealthScore >= 50
+                                        ? "Room for improvement"
+                                        : "Let's improve your score!"}
+                                </h3>
+
+                                <p>
+                                    Keep your product and warranty information
+                                    complete and up to date.
+                                </p>
+
+                                <div className="health-score-breakdown">
+                                    <p>
+                                        Active warranties
+                                        <strong>
+                                            {Math.round(activeScore)}/40
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        Saved receipts
+                                        <strong>
+                                            {Math.round(receiptsScore)}/25
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        Complete information
+                                        <strong>
+                                            {Math.round(completeScore)}/20
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        Linked products
+                                        <strong>
+                                            {Math.round(linkedScore)}/15
+                                        </strong>
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Upcoming Warranties */}
                     <div className="dashboard-section">
                         <h2>Upcoming Warranty Expirations</h2>
@@ -160,17 +302,23 @@ if (Array.isArray(warrantiesResponse)) {
                             <p>No upcoming warranty expirations.</p>
                         ) : (
                             upcomingWarranties.map((warranty) => (
-                                <div className="upcoming-item" key={warranty._id}>
+                                <div
+                                    className="upcoming-item"
+                                    key={warranty._id}
+                                >
                                     <div>
                                         <h3>
                                             {warranty.productId?.productName || "Product"}
                                         </h3>
+
                                         <p>{warranty.warrantyProvider}</p>
                                     </div>
 
                                     <div>
                                         <p>
-                                            {new Date(warranty.expiryDate).toLocaleDateString()}
+                                            {new Date(
+                                                warranty.expiryDate
+                                            ).toLocaleDateString()}
                                         </p>
 
                                         <span className={`warranty-status ${
@@ -227,6 +375,7 @@ if (Array.isArray(warrantiesResponse)) {
                             View All Notifications
                         </button>
                     </div>
+
                 </>
             )}
 

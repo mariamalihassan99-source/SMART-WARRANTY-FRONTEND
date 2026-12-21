@@ -4,7 +4,8 @@
 import { useEffect, useState } from "react";
 import { createWarranty } from "../../services/warrantyService";
 import { getAllProducts } from "../../services/productServices";
-import "../../styles/Products.css";
+import { useNavigate } from "react-router";
+import "../../styles/Warranties.css";
  /// Create Warranty Page
 const initialWarrantyData = {
   productId: "",
@@ -16,6 +17,7 @@ const initialWarrantyData = {
 };
 
 const CreateWarranty = () => {
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [warrantyData, setWarrantyData] = useState(initialWarrantyData);
 
@@ -49,6 +51,7 @@ const CreateWarranty = () => {
       await createWarranty(warrantyData);
       alert("Warranty created successfully!");
       setWarrantyData(initialWarrantyData);
+      navigate("/warranties/all");
     } catch (error) {
       console.error(error);
       alert("Failed to create warranty");

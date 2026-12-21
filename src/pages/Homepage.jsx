@@ -133,7 +133,15 @@ function Homepage() {
                             and maintenance history.
                         </p>
                     </div>
-
+                  <div className="feature-card">
+  <div className="feature-icon">🤖</div>
+  <h3>AI Receipt Scanner</h3>
+  <p>
+    Use Gemini AI to automatically scan purchase receipts
+    and extract product information, purchase dates,
+    prices, and serial numbers.
+  </p>
+</div>
                 </div>
             </section>
 
@@ -195,7 +203,7 @@ function Homepage() {
             <footer className="home-footer">
                 <h2>WARRANTI</h2>
                 <p>Manage smarter. Stay protected.</p>
-                <small>© 2026 Warranti. All rights reserved.</small>
+                <small>© 2026 Warranti. All rights reserved BY ENG.Maryam Alsubaie</small>
             </footer>
 
         </div>

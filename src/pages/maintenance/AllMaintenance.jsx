@@ -1,8 +1,12 @@
 
 import React, { useEffect, useState } from "react";
-import { getAllMaintenance, deleteMaintenance } from "../../services/maintenanceService";
+import {
+    getAllMaintenance,
+    deleteMaintenance
+} from "../../services/maintenanceService";
 import { Link } from "react-router";
 import "../../styles/Maintenance.css";
+
 const AllMaintenance = () => {
     const [maintenanceRecords, setMaintenanceRecords] = useState([]);
 
@@ -42,11 +46,10 @@ const AllMaintenance = () => {
                     <h1>Maintenance</h1>
                     <p>Manage your product maintenance records.</p>
                 </div>
-
             </div>
 
-            <div className="card">
-                <table className="data-table">
+            <div className="maintenance-card">
+                <table className="maintenance-table">
                     <thead>
                         <tr>
                             <th>Product</th>
@@ -73,11 +76,13 @@ const AllMaintenance = () => {
                                     </td>
 
                                     <td>
-                                        {record.repaireCost} BD
+                                        {record.repairCost != null
+                                            ? `BHD ${Number(record.repairCost).toFixed(3)}`
+                                            : "N/A"}
                                     </td>
 
                                     <td>
-                                        <span className={`status ${record.status.toLowerCase()}`}>
+                                        <span className={`maintenance-status ${record.status?.toLowerCase()}`}>
                                             {record.status}
                                         </span>
                                     </td>
@@ -101,7 +106,7 @@ const AllMaintenance = () => {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="6">
+                                <td colSpan="6" className="maintenance-empty">
                                     No maintenance records found.
                                 </td>
                             </tr>

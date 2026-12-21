@@ -143,3 +143,38 @@
   font-size: 13px;
   margin-top: 8px;
 }
+
+
+.receipt-ai-info {
+    background: #F8F3EC;
+    border: 1px solid #E9D9C2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 15px 0;
+    color: #773D4B;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.receipt-status.completed {
+    background: #E8F2E9;
+    color: #39734B;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.receipt-status.pending {
+    background: #FFF2DC;
+    color: #A66B20;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.receipt-details p {
+    margin: 12px 0;
+    color: #806F70;
+}
+
+.receipt-details p strong {
+    color: #39252C;
+}
