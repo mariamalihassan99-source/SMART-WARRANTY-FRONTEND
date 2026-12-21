@@ -1,6 +1,4 @@
 
-
-
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllProducts } from "../../services/productServices";
@@ -25,10 +23,18 @@ const AllProducts = () => {
   }, []);
 
   const filteredProducts = products.filter((product) =>
-    product.productName.toLowerCase().includes(search.toLowerCase()) ||
-    product.brand.toLowerCase().includes(search.toLowerCase()) ||
-    product.category.toLowerCase().includes(search.toLowerCase())
+    (product.productName || "").toLowerCase().includes(search.toLowerCase()) ||
+    (product.brand || "").toLowerCase().includes(search.toLowerCase()) ||
+    (product.category || "").toLowerCase().includes(search.toLowerCase())
   );
+
+  const getImageUrl = (imageUrl) => {
+    if (!imageUrl) return null;
+
+    if (imageUrl.startsWith("http")) return imageUrl;
+
+    return `http://localhost:3000${imageUrl}`;
+  };
 
   return (
     <div className="products-page">
@@ -54,7 +60,7 @@ const AllProducts = () => {
             onChange={(e) => setSearch(e.target.value)}
           />
 
-          <span>{products.length} Products</span>
+          <span>{filteredProducts.length} Products</span>
         </div>
 
         {filteredProducts.length === 0 ? (
@@ -68,6 +74,7 @@ const AllProducts = () => {
 
               <thead>
                 <tr>
+                  <th>Image</th>
                   <th>Product</th>
                   <th>Brand</th>
                   <th>Category</th>
@@ -81,6 +88,21 @@ const AllProducts = () => {
               <tbody>
                 {filteredProducts.map((product) => (
                   <tr key={product._id}>
+
+                    <td>
+                      {product.imageUrl ? (
+                        <img
+                          src={getImageUrl(product.imageUrl)}
+                          alt={product.productName}
+                          className="product-thumbnail"
+                        />
+                      ) : (
+                        <div className="product-image-placeholder">
+                          No Image
+                        </div>
+                      )}
+                    </td>
+
                     <td className="product-name">
                       {product.productName}
                     </td>
@@ -109,6 +131,7 @@ const AllProducts = () => {
                         Edit
                       </Link>
                     </td>
+
                   </tr>
                 ))}
               </tbody>

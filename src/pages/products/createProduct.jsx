@@ -1,5 +1,4 @@
 
-
 import React, { useState } from "react";
 import { createProduct } from "../../services/productServices";
 import { useNavigate } from "react-router";
@@ -15,8 +14,11 @@ const CreateProduct = () => {
     price: "",
     purchaseDate: "",
     vendor: "",
-    serialNumber: ""
+    serialNumber: "",
   });
+
+  const [productImage, setProductImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,15 +29,41 @@ const CreateProduct = () => {
     }));
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file.");
+      return;
+    }
+
+    setProductImage(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const token = localStorage.getItem("token");
 
     try {
-      await createProduct(productData, token);
+      const formData = new FormData();
+
+      Object.entries(productData).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      if (productImage) {
+        formData.append("productImage", productImage);
+      }
+
+      await createProduct(formData, token);
+
       alert("Product created successfully!");
       navigate("/products/all");
+
     } catch (error) {
       console.log("Backend response:", error.response?.data);
       alert("Failed to create product.");
@@ -60,6 +88,34 @@ const CreateProduct = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="product-form">
+
+          <div className="form-group full-width">
+            <label>Product Image (Optional)</label>
+
+            <div className="product-upload-box">
+
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="Product preview"
+                  className="product-upload-preview"
+                />
+              ) : (
+                <div className="product-upload-placeholder">
+                  <span>📷</span>
+                  <p>Choose a product image</p>
+                  <small>PNG, JPG or JPEG</small>
+                </div>
+              )}
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+
+            </div>
+          </div>
 
           <div className="form-group">
             <label>Product Name</label>

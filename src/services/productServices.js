@@ -11,13 +11,13 @@ const api = axios.create({
 //create a new product
     
 export const createProduct = async (productData, token) => {
-    const response = await api.post("/products", productData, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
+  const response = await api.post("/products", productData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
 
-    return response.data;
+  return response.data;
 };
 //get all products
 export const getAllProducts = (token) => {
