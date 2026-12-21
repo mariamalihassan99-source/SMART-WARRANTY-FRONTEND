@@ -1,12 +1,10 @@
 
-
-
 import { useEffect, useState } from "react";
 import { createWarranty } from "../../services/warrantyService";
 import { getAllProducts } from "../../services/productServices";
 import { useNavigate } from "react-router";
 import "../../styles/Warranties.css";
- /// Create Warranty Page
+
 const initialWarrantyData = {
   productId: "",
   warrantyProvider: "",
@@ -18,8 +16,10 @@ const initialWarrantyData = {
 
 const CreateWarranty = () => {
   const navigate = useNavigate();
+
   const [products, setProducts] = useState([]);
   const [warrantyData, setWarrantyData] = useState(initialWarrantyData);
+  const [warrantyFile, setWarrantyFile] = useState(null);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -44,17 +44,60 @@ const CreateWarranty = () => {
     }));
   };
 
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert("Please upload a PDF, JPG, JPEG or PNG file.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File size must be less than 10 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setWarrantyFile(file);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      await createWarranty(warrantyData);
+      const formData = new FormData();
+
+      Object.entries(warrantyData).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      if (warrantyFile) {
+        formData.append("warrantyDocument", warrantyFile);
+      }
+
+      const token = localStorage.getItem("token");
+
+      await createWarranty(formData, token);
+
       alert("Warranty created successfully!");
+
       setWarrantyData(initialWarrantyData);
+      setWarrantyFile(null);
+
       navigate("/warranties/all");
+
     } catch (error) {
-      console.error(error);
-      alert("Failed to create warranty");
+      console.error("Warranty creation error:", error.response?.data || error);
+      alert("Failed to create warranty.");
     }
   };
 
@@ -79,6 +122,7 @@ const CreateWarranty = () => {
 
           <div className="form-group full-width">
             <label>Select Product</label>
+
             <select
               name="productId"
               value={warrantyData.productId}
@@ -97,6 +141,7 @@ const CreateWarranty = () => {
 
           <div className="form-group full-width">
             <label>Warranty Provider</label>
+
             <input
               type="text"
               name="warrantyProvider"
@@ -109,6 +154,7 @@ const CreateWarranty = () => {
 
           <div className="form-group">
             <label>Start Date</label>
+
             <input
               type="date"
               name="startDate"
@@ -120,6 +166,7 @@ const CreateWarranty = () => {
 
           <div className="form-group">
             <label>Warranty Duration</label>
+
             <input
               type="number"
               name="duration"
@@ -133,6 +180,7 @@ const CreateWarranty = () => {
 
           <div className="form-group">
             <label>Duration Unit</label>
+
             <select
               name="durationUnit"
               value={warrantyData.durationUnit}
@@ -145,6 +193,7 @@ const CreateWarranty = () => {
 
           <div className="form-group">
             <label>Expiry Date</label>
+
             <input
               type="date"
               name="expiryDate"
@@ -154,11 +203,48 @@ const CreateWarranty = () => {
             />
           </div>
 
+          {/* Warranty Document Upload */}
+          <div className="form-group full-width">
+            <label>Warranty Document (Optional)</label>
+
+            <div className="warranty-upload-box">
+
+              <div className="warranty-upload-icon">
+                📄
+              </div>
+
+              <p>Upload your warranty document</p>
+
+              <small>PDF, JPG, JPEG or PNG · Maximum 10 MB</small>
+
+              <input
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                onChange={handleFileChange}
+              />
+
+              {warrantyFile && (
+                <div className="selected-warranty-file">
+                  <span>📎 {warrantyFile.name}</span>
+
+                  <button
+                    type="button"
+                    onClick={() => setWarrantyFile(null)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+
+            </div>
+          </div>
+
           <div className="form-actions full-width">
+
             <button
               type="button"
               className="cancel-product-btn"
-              onClick={() => window.history.back()}
+              onClick={() => navigate("/warranties/all")}
             >
               Cancel
             </button>
@@ -166,6 +252,7 @@ const CreateWarranty = () => {
             <button type="submit" className="save-product-btn">
               Create Warranty
             </button>
+
           </div>
 
         </form>

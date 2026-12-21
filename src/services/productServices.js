@@ -36,12 +36,14 @@ export const getProductById = (id, token) => {
     });
 };
 //update a product by id
-export const updateProduct = (id, productData, token) => {
-    return api.put(`/products/${id}`, productData, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
+export const updateProduct = async (id, productData, token) => {
+  const response = await api.put(`/products/${id}`, productData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  return response.data;
 };
 //delete a product by id
 export const deleteProduct = (id, token) => {

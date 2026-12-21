@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import {
@@ -23,6 +22,17 @@ const EditProduct = () => {
     serialNumber: ""
   });
 
+  const [productImage, setProductImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+
+  const getImageUrl = (imageUrl) => {
+    if (!imageUrl) return "";
+
+    return imageUrl.startsWith("http")
+      ? imageUrl
+      : `http://localhost:3000${imageUrl}`;
+  };
+
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -42,6 +52,8 @@ const EditProduct = () => {
           vendor: product.vendor || "",
           serialNumber: product.serialNumber || ""
         });
+
+        setImagePreview(getImageUrl(product.imageUrl));
       } catch (error) {
         console.error("Error fetching product:", error);
       }
@@ -59,12 +71,36 @@ const EditProduct = () => {
     }));
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file.");
+      return;
+    }
+
+    setProductImage(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
       const token = localStorage.getItem("token");
-      await updateProduct(id, productData, token);
+      const formData = new FormData();
+
+      Object.entries(productData).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      if (productImage) {
+        formData.append("productImage", productImage);
+      }
+
+      await updateProduct(id, formData, token);
 
       alert("Product updated successfully!");
       navigate("/products/all");
@@ -112,6 +148,34 @@ const EditProduct = () => {
 
         <form onSubmit={handleSubmit} className="product-form">
 
+          <div className="form-group full-width">
+            <label>Product Image (Optional)</label>
+
+            <div className="product-upload-box">
+
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="Product preview"
+                  className="product-upload-preview"
+                />
+              ) : (
+                <div className="product-upload-placeholder">
+                  <span>📷</span>
+                  <p>Choose a product image</p>
+                  <small>PNG, JPG or JPEG</small>
+                </div>
+              )}
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+
+            </div>
+          </div>
+
           <div className="form-group">
             <label>Product Name</label>
             <input
@@ -119,7 +183,6 @@ const EditProduct = () => {
               name="productName"
               value={productData.productName}
               onChange={handleChange}
-              placeholder="Enter product name"
               required
             />
           </div>
@@ -131,7 +194,6 @@ const EditProduct = () => {
               name="brand"
               value={productData.brand}
               onChange={handleChange}
-              placeholder="Enter brand"
               required
             />
           </div>
@@ -168,7 +230,6 @@ const EditProduct = () => {
               name="price"
               value={productData.price}
               onChange={handleChange}
-              placeholder="Enter product price"
               required
             />
           </div>
@@ -191,7 +252,6 @@ const EditProduct = () => {
               name="vendor"
               value={productData.vendor}
               onChange={handleChange}
-              placeholder="Enter store or vendor"
               required
             />
           </div>
@@ -203,11 +263,11 @@ const EditProduct = () => {
               name="serialNumber"
               value={productData.serialNumber}
               onChange={handleChange}
-              placeholder="Enter serial number"
             />
           </div>
 
           <div className="form-actions full-width">
+
             <button
               type="button"
               className="cancel-product-btn"
@@ -227,6 +287,7 @@ const EditProduct = () => {
             <button type="submit" className="save-product-btn">
               Update Product
             </button>
+
           </div>
 
         </form>

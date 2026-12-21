@@ -229,3 +229,107 @@
         text-align: center;
     }
 }
+
+
+/* Warranty Document Upload */
+
+.warranty-upload-box {
+  background: #F8F3EC;
+  border: 2px dashed #C6A66B;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.warranty-upload-box:hover {
+  border-color: #773D4B;
+}
+
+.warranty-upload-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.warranty-upload-box p {
+  color: #773D4B;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.warranty-upload-box small {
+  color: #806F70;
+}
+
+.warranty-upload-box input[type="file"] {
+  display: block;
+  margin: 18px auto 0;
+  max-width: 100%;
+}
+
+.selected-warranty-file {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 18px;
+  color: #39252C;
+  font-size: 13px;
+}
+
+.selected-warranty-file button {
+  background: transparent;
+  border: none;
+  color: #A94442;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Warranty Document Actions */
+
+.warranty-document-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-document-btn,
+.download-document-btn {
+  padding: 7px 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-document-btn {
+  background: #773D4B;
+  color: white;
+}
+
+.view-document-btn:hover {
+  background: #39252C;
+}
+
+.download-document-btn {
+  background: #F2E8DA;
+  color: #773D4B;
+  border: 1px solid #E9D9C2;
+}
+
+.download-document-btn:hover {
+  background: #E9D9C2;
+}
+
+.no-document {
+  color: #A49A91;
+  font-size: 12px;
+}
+
+.warranty-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

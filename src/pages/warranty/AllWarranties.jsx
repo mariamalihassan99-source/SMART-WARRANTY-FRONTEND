@@ -1,25 +1,13 @@
 
 import { useEffect, useState } from "react";
-import { getAllWarranties , deleteWarranty } from "../../services/warrantyService";
+import {
+  getAllWarranties,
+  deleteWarranty
+} from "../../services/warrantyService";
 import { Link } from "react-router";
-import '../../styles/Warranties.css';
+import "../../styles/Warranties.css";
 
-/// All Warranties Page
-const  AllWarranties = () => {
-  const handleDelete = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this warranty?"
-    );
-
-    if (!confirmDelete) return;
-
-    try {
-      await deleteWarranty(id);
-      setWarranties((prev) => prev.filter((w) => w._id !== id));
-    } catch (error) {
-      console.error("Error deleting warranty:", error);
-    }
-  };
+const AllWarranties = () => {
   const [warranties, setWarranties] = useState([]);
   const [search, setSearch] = useState("");
 
@@ -35,6 +23,31 @@ const  AllWarranties = () => {
 
     fetchWarranties();
   }, []);
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this warranty?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await deleteWarranty(id);
+      setWarranties((prev) =>
+        prev.filter((w) => w._id !== id)
+      );
+    } catch (error) {
+      console.error("Error deleting warranty:", error);
+    }
+  };
+
+  const getDocumentUrl = (documentUrl) => {
+    if (!documentUrl) return "";
+
+    return documentUrl.startsWith("http")
+      ? documentUrl
+      : `http://localhost:3000${documentUrl}`;
+  };
 
   const filteredWarranties = warranties.filter((warranty) =>
     warranty.warrantyProvider?.toLowerCase().includes(search.toLowerCase()) ||
@@ -75,7 +88,9 @@ const  AllWarranties = () => {
           </div>
         ) : (
           <div className="products-table-container">
+
             <table className="products-table">
+
               <thead>
                 <tr>
                   <th>Product</th>
@@ -83,6 +98,7 @@ const  AllWarranties = () => {
                   <th>Start Date</th>
                   <th>Expiry Date</th>
                   <th>Duration</th>
+                  <th>Document</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -90,6 +106,7 @@ const  AllWarranties = () => {
               <tbody>
                 {filteredWarranties.map((warranty) => (
                   <tr key={warranty._id}>
+
                     <td className="product-name">
                       {warranty.productId?.productName || "Product"}
                     </td>
@@ -113,22 +130,58 @@ const  AllWarranties = () => {
                     </td>
 
                     <td>
-                      <Link
-                        to={`/warranties/edit/${warranty._id}`}
-                        className="edit-product-btn"
-                      >
-                        Edit
-                      </Link>
-                      <button
-                        onClick={() => handleDelete(warranty._id)}
-                        className="delete-product-btn"
-                      >
-                        Delete
-                      </button>
+                      {warranty.warrantyDocument ? (
+                        <div className="warranty-document-actions">
+
+                          <a
+                            href={getDocumentUrl(warranty.warrantyDocument)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="view-document-btn"
+                          >
+                            View
+                          </a>
+
+                          <a
+                            href={getDocumentUrl(warranty.warrantyDocument)}
+                            download
+                            className="download-document-btn"
+                          >
+                            Download
+                          </a>
+
+                        </div>
+                      ) : (
+                        <span className="no-document">
+                          No Document
+                        </span>
+                      )}
                     </td>
+
+                    <td>
+                      <div className="warranty-actions">
+
+                        <Link
+                          to={`/warranties/edit/${warranty._id}`}
+                          className="edit-product-btn"
+                        >
+                          Edit
+                        </Link>
+
+                        <button
+                          onClick={() => handleDelete(warranty._id)}
+                          className="delete-product-btn"
+                        >
+                          Delete
+                        </button>
+
+                      </div>
+                    </td>
+
                   </tr>
                 ))}
               </tbody>
+
             </table>
           </div>
         )}
