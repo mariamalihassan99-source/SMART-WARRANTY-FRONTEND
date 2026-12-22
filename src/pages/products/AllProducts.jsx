@@ -53,6 +53,7 @@ const AllProducts = () => {
       <div className="products-content">
 
         <div className="products-toolbar">
+          
           <input
             type="text"
             placeholder="Search by product, brand or category..."
@@ -86,56 +87,55 @@ const AllProducts = () => {
               </thead>
 
               <tbody>
-                {filteredProducts.map((product) => (
-                  <tr key={product._id}>
+  {filteredProducts.length > 0 ? (
+    filteredProducts.map((product) => (
+      <tr key={product._id}>
+        <td>
+          {product.imageUrl ? (
+            <img
+              src={getImageUrl(product.imageUrl)}
+              alt={product.productName}
+              className="product-thumbnail"
+            />
+          ) : (
+            <div className="product-image-placeholder">
+              No Image
+            </div>
+          )}
+        </td>
 
-                    <td>
-                      {product.imageUrl ? (
-                        <img
-                          src={getImageUrl(product.imageUrl)}
-                          alt={product.productName}
-                          className="product-thumbnail"
-                        />
-                      ) : (
-                        <div className="product-image-placeholder">
-                          No Image
-                        </div>
-                      )}
-                    </td>
+        <td className="product-name">{product.productName}</td>
+        <td>{product.brand}</td>
 
-                    <td className="product-name">
-                      {product.productName}
-                    </td>
+        <td>
+          <span className="category-badge">
+            {product.category}
+          </span>
+        </td>
 
-                    <td>{product.brand}</td>
+        <td>
+          {new Date(product.purchaseDate).toLocaleDateString()}
+        </td>
 
-                    <td>
-                      <span className="category-badge">
-                        {product.category}
-                      </span>
-                    </td>
+        <td>{product.price} BHD</td>
+        <td>{product.vendor}</td>
 
-                    <td>
-                      {new Date(product.purchaseDate).toLocaleDateString()}
-                    </td>
-
-                    <td>{product.price} BHD</td>
-
-                    <td>{product.vendor}</td>
-
-                    <td>
-                      <Link
-                        to={`/products/edit/${product._id}`}
-                        className="edit-product-btn"
-                      >
-                        Edit
-                      </Link>
-                    </td>
-
-                  </tr>
-                ))}
-              </tbody>
-
+        <td>
+          <Link
+            to={`/products/edit/${product._id}`}
+            className="edit-product-btn"
+          >
+            Edit
+          </Link>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="8">No products found.</td>
+    </tr>
+  )}
+</tbody>
             </table>
           </div>
         )}
