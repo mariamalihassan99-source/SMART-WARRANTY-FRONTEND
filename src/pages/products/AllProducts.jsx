@@ -8,6 +8,23 @@ const AllProducts = () => {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
 
+  const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
+
+  // Get correct product image URL
+  const getImageUrl = (imageUrl) => {
+    if (!imageUrl) return null;
+
+    if (imageUrl.startsWith("http://localhost:3000")) {
+      return imageUrl.replace("http://localhost:3000", BACKEND_URL);
+    }
+
+    if (imageUrl.startsWith("http")) {
+      return imageUrl;
+    }
+
+    return `${BACKEND_URL}${imageUrl}`;
+  };
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -28,19 +45,6 @@ const AllProducts = () => {
     (product.category || "").toLowerCase().includes(search.toLowerCase())
   );
 
-  const getImageUrl = (imageUrl) => {
-  if (!imageUrl) return null;
-
-  const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
-
-  if (imageUrl.startsWith("http://localhost:3000")) {
-    return imageUrl.replace("http://localhost:3000", BACKEND_URL);
-  }
-
-  if (imageUrl.startsWith("http")) return imageUrl;
-
-  return `${BACKEND_URL}${imageUrl}`;
-};
   return (
     <div className="products-page">
 
@@ -58,7 +62,6 @@ const AllProducts = () => {
       <div className="products-content">
 
         <div className="products-toolbar">
-          
           <input
             type="text"
             placeholder="Search by product, brand or category..."
@@ -92,55 +95,60 @@ const AllProducts = () => {
               </thead>
 
               <tbody>
-  {filteredProducts.length > 0 ? (
-    filteredProducts.map((product) => (
-      <tr key={product._id}>
-        <td>
-          {product.imageUrl ? (
-            <img
-              src={getImageUrl(product.imageUrl)}
-              alt={product.productName}
-              className="product-thumbnail"
-            />
-          ) : (
-            <div className="product-image-placeholder">
-              No Image
-            </div>
-          )}
-        </td>
+                {filteredProducts.map((product) => (
+                  <tr key={product._id}>
 
-        <td className="product-name">{product.productName}</td>
-        <td>{product.brand}</td>
+                    <td>
+                      {product.imageUrl ? (
+                        <img
+                          src={getImageUrl(product.imageUrl)}
+                          alt={product.productName}
+                          className="product-thumbnail"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <div className="product-image-placeholder">
+                          No Image
+                        </div>
+                      )}
+                    </td>
 
-        <td>
-          <span className="category-badge">
-            {product.category}
-          </span>
-        </td>
+                    <td className="product-name">
+                      {product.productName}
+                    </td>
 
-        <td>
-          {new Date(product.purchaseDate).toLocaleDateString()}
-        </td>
+                    <td>{product.brand}</td>
 
-        <td>{product.price} BHD</td>
-        <td>{product.vendor}</td>
+                    <td>
+                      <span className="category-badge">
+                        {product.category}
+                      </span>
+                    </td>
 
-        <td>
-          <Link
-            to={`/products/edit/${product._id}`}
-            className="edit-product-btn"
-          >
-            Edit
-          </Link>
-        </td>
-      </tr>
-    ))
-  ) : (
-    <tr>
-      <td colSpan="8">No products found.</td>
-    </tr>
-  )}
-</tbody>
+                    <td>
+                      {product.purchaseDate
+                        ? new Date(product.purchaseDate).toLocaleDateString()
+                        : "N/A"}
+                    </td>
+
+                    <td>{product.price} BHD</td>
+                    <td>{product.vendor}</td>
+
+                    <td>
+                      <Link
+                        to={`/products/edit/${product._id}`}
+                        className="edit-product-btn"
+                      >
+                        Edit
+                      </Link>
+                    </td>
+
+                  </tr>
+                ))}
+              </tbody>
+
             </table>
           </div>
         )}
