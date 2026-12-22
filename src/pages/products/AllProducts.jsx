@@ -29,13 +29,18 @@ const AllProducts = () => {
   );
 
   const getImageUrl = (imageUrl) => {
-    if (!imageUrl) return null;
+  if (!imageUrl) return null;
 
-    if (imageUrl.startsWith("http")) return imageUrl;
+  const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
 
-    return `http://localhost:3000${imageUrl}`;
-  };
+  if (imageUrl.startsWith("http://localhost:3000")) {
+    return imageUrl.replace("http://localhost:3000", BACKEND_URL);
+  }
 
+  if (imageUrl.startsWith("http")) return imageUrl;
+
+  return `${BACKEND_URL}${imageUrl}`;
+};
   return (
     <div className="products-page">
 
