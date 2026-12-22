@@ -7,6 +7,8 @@ import {
 import { Link } from "react-router";
 import "../../styles/Warranties.css";
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
+
 const AllWarranties = () => {
   const [warranties, setWarranties] = useState([]);
   const [search, setSearch] = useState("");
@@ -41,12 +43,22 @@ const AllWarranties = () => {
     }
   };
 
+  // Convert document path to deployed backend URL
   const getDocumentUrl = (documentUrl) => {
     if (!documentUrl) return "";
 
-    return documentUrl.startsWith("http")
-      ? documentUrl
-      : `http://localhost:3000${documentUrl}`;
+    if (documentUrl.startsWith("http://localhost:3000")) {
+      return documentUrl.replace(
+        "http://localhost:3000",
+        BACKEND_URL
+      );
+    }
+
+    if (documentUrl.startsWith("http")) {
+      return documentUrl;
+    }
+
+    return `${BACKEND_URL}${documentUrl}`;
   };
 
   const filteredWarranties = warranties.filter((warranty) =>
