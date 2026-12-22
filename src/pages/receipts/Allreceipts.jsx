@@ -10,6 +10,26 @@ import "../../styles/Receipts.css";
 const AllReceipts = () => {
   const [receipts, setReceipts] = useState([]);
 
+  const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
+
+  // Get correct image URL for deployed website
+  const getImageUrl = (imageUrl) => {
+    if (!imageUrl) return "";
+
+    if (imageUrl.startsWith("http://localhost:3000")) {
+      return imageUrl.replace(
+        "http://localhost:3000",
+        BACKEND_URL
+      );
+    }
+
+    if (imageUrl.startsWith("http")) {
+      return imageUrl;
+    }
+
+    return `${BACKEND_URL}${imageUrl}`;
+  };
+
   useEffect(() => {
     const fetchAllReceipts = async () => {
       try {
@@ -46,7 +66,6 @@ const AllReceipts = () => {
 
   const formatDate = (date) => {
     if (!date) return "N/A";
-
     return new Date(date).toLocaleDateString();
   };
 
@@ -59,7 +78,10 @@ const AllReceipts = () => {
           <p>View and manage your product purchase receipts.</p>
         </div>
 
-        <Link to="/receipts/createReceipt" className="add-product-btn">
+        <Link
+          to="/receipts/createReceipt"
+          className="add-product-btn"
+        >
           + Upload Receipt
         </Link>
       </div>
@@ -78,17 +100,22 @@ const AllReceipts = () => {
             <div className="receipt-card" key={receipt._id}>
 
               <div className="receipt-image-container">
+
                 {receipt.imageUrl ? (
                   <img
-                    src={`http://localhost:3000${receipt.imageUrl}`}
+                    src={getImageUrl(receipt.imageUrl)}
                     alt="Purchase receipt"
                     className="receipt-image"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                   />
                 ) : (
                   <div className="receipt-no-image">
                     No Image Available
                   </div>
                 )}
+
               </div>
 
               <div className="receipt-details">
@@ -128,7 +155,9 @@ const AllReceipts = () => {
 
                 <p>
                   <strong>Scan Status:</strong>{" "}
-                  <span className={`receipt-status ${receipt.scanStatus?.toLowerCase()}`}>
+                  <span
+                    className={`receipt-status ${receipt.scanStatus?.toLowerCase()}`}
+                  >
                     {receipt.scanStatus || "Pending"}
                   </span>
                 </p>
