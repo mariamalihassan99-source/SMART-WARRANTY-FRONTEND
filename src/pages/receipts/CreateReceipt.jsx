@@ -33,8 +33,7 @@ const CreateReceipt = () => {
 
     const formData = new FormData();
     formData.append("product", productId);
-    formData.append("receiptImage", receiptImage);
-
+  formData.append("receipt", receiptImage);
     try {
       await createReceipt(formData);
       alert("Receipt uploaded successfully!");
