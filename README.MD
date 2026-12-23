@@ -75,6 +75,9 @@ Backend:
 
 
 ## Database Design
+![alt text](image-10.png)
+
+
 1. User: Stores user account and authentication information.
 
 2. Product: Stores product details, categories, images, and ownership information.
