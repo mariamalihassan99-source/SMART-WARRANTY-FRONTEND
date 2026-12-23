@@ -87,9 +87,8 @@ Backend:
 
 6. Notification: Stores user notifications and related product or warranty information.
 
-
-POST
-/auth/sign-up
+# Routes
+POST/auth/sign-up
 Register a new user
 POST/auth/sign-in
 Log in a user
