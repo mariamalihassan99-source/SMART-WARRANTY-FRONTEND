@@ -1,5 +1,4 @@
 
-
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import {
@@ -10,9 +9,22 @@ import {
 import { getAllProducts } from "../../services/productServices";
 import "../../styles/Receipts.css";
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
 
+const getImageUrl = (imageUrl) => {
+  if (!imageUrl) return "";
 
-/// Edit Receipt Page
+  if (imageUrl.startsWith("http://localhost:3000")) {
+    return imageUrl.replace("http://localhost:3000", BACKEND_URL);
+  }
+
+  if (imageUrl.startsWith("http")) {
+    return imageUrl;
+  }
+
+  return `${BACKEND_URL}${imageUrl}`;
+};
+
 const EditReceipt = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -35,9 +47,15 @@ const EditReceipt = () => {
         setReceipt(receiptData);
         setProducts(productsData.data);
 
-        setProductId(receiptData.product?._id || receiptData.product || "");
+        setProductId(
+          receiptData.product?._id ||
+          receiptData.product ||
+          ""
+        );
+
         setExtractedText(receiptData.extractedText || "");
         setScanStatus(receiptData.scanStatus || "Pending");
+
       } catch (error) {
         console.error("Error fetching receipt:", error);
       }
@@ -50,21 +68,32 @@ const EditReceipt = () => {
     e.preventDefault();
 
     const formData = new FormData();
+
     formData.append("product", productId);
     formData.append("extractedText", extractedText);
     formData.append("scanStatus", scanStatus);
 
     if (receiptImage) {
-      formData.append("receiptImage", receiptImage);
+      formData.append("receipt", receiptImage);
     }
 
     try {
       await updateReceiptById(id, formData);
+
       alert("Receipt updated successfully!");
       navigate("/receipts/all");
+
     } catch (error) {
-      console.error("Error updating receipt:", error);
-      alert("Failed to update receipt.");
+      console.error(
+        "Error updating receipt:",
+        error.response?.data || error
+      );
+
+      alert(
+        error.response?.data?.error ||
+        error.response?.data?.message ||
+        "Failed to update receipt."
+      );
     }
   };
 
@@ -77,8 +106,10 @@ const EditReceipt = () => {
 
     try {
       await deleteReceiptById(id);
+
       alert("Receipt deleted successfully!");
       navigate("/receipts/all");
+
     } catch (error) {
       console.error("Error deleting receipt:", error);
       alert("Failed to delete receipt.");
@@ -159,9 +190,12 @@ const EditReceipt = () => {
 
             {receipt.imageUrl ? (
               <img
-                src={`http://localhost:3000${receipt.imageUrl}`}
+                src={getImageUrl(receipt.imageUrl)}
                 alt="Current receipt"
                 className="edit-receipt-image"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
               />
             ) : (
               <p>No receipt image available.</p>
@@ -174,7 +208,9 @@ const EditReceipt = () => {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => setReceiptImage(e.target.files[0])}
+              onChange={(e) =>
+                setReceiptImage(e.target.files[0] || null)
+              }
             />
 
             <p className="upload-hint">

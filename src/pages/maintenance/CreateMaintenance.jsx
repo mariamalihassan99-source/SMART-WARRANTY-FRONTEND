@@ -12,7 +12,7 @@ function CreateMaintenance() {
         productId: "",
         issueDescription: "",
         maintenanceDate: "",
-        repaireCost: "",
+        repairCost: "",
         status: "Pending"
     });
 
